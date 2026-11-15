@@ -34,6 +34,9 @@ export const problem = [
   "Somewhere in the switching, the people you love turn into tabs.",
 ]
 
+/** The six tabs from `problem`, drawn as a row of chips above it on the home page. */
+export const problemTabs = ["Messages", "Photos", "Calendar", "The bill", "Where they are", "Little things"]
+
 /** A Room's fixed key: it picks the Room's colours (`data-room` in styles.css), so labels can change freely. */
 export type RoomId = "couple" | "family" | "friends" | "travel"
 
@@ -47,6 +50,7 @@ export const rooms: {
   feeling: string
   icon: IconName
   audience: string
+  moment: string
   title: string
   mood: string
   text: string
@@ -57,6 +61,7 @@ export const rooms: {
     feeling: "For Couples.",
     icon: "heart",
     audience: "For Couples",
+    moment: "A note that arrives while they sleep. A countdown to the next hello.",
     title: "The Rose Room",
     mood: "Grounded warmth and absolute privacy.",
     text: "Your digital balcony. The world goes quiet out here and it's just the two of you. Share your location and it isn't surveillance; it's the small, warm relief of knowing they made it home. Count down on a shared calendar to the next time you hold hands. Keep a journal that belongs to no one else.",
@@ -67,6 +72,7 @@ export const rooms: {
     feeling: "For Family.",
     icon: "house",
     audience: "For Family",
+    moment: "Photos, stories and knowing everyone got home safe.",
     title: "The Marigold Room",
     mood: "Nostalgia, high-trust and safe.",
     text: "Your digital living room. Drop in with the small stuff: a photo, a hello across time zones, the milestone nobody wants to miss. No pressure to keep up. And year after year, it quietly gathers it all into your Memory Vault, a scrapbook that becomes your circle's heirloom.",
@@ -77,9 +83,10 @@ export const rooms: {
     feeling: "For Friends.",
     icon: "people",
     audience: "For Friends",
+    moment: "For the people who'd show up. And the inside jokes you'd hate to lose.",
     title: "The Myosotis Room",
-    mood: "[The feeling of the Friends Room, in the owner's words.]",
-    text: "[What the Friends Room is: who it is for, the feeling, the place. In the owner's words.]",
+    mood: "Easy, loyal and a little chaotic.",
+    text: "Your digital corner booth. The group chat where plans actually happen. Find the night everyone's free. Spin the wheel when nobody can pick the place. Split the bill before anyone has to ask. Then settle, once and for all, who's most likely to turn up late.",
   },
   {
     id: "travel",
@@ -87,6 +94,7 @@ export const rooms: {
     feeling: "For Travel.",
     icon: "plane",
     audience: "For Travel",
+    moment: "The trip and the story you'll tell after.",
     title: "The Sage Room",
     mood: "Alert, clear and forward-looking.",
     text: "Your basecamp. Open Honaru and the air turns crisp, the greens of an open trail. In an instant, everyone's on the same map. The itinerary stops being a spreadsheet and becomes a living timeline of the next great story you'll tell together.",
@@ -97,6 +105,8 @@ export const rooms: {
 export const roomsPage = {
   label: "Honaru",
   title: "Every relationship gets a room of its own.",
+  lead: "Each of your people is close in a different way.",
+  closing: "Pick a Room. Bring your people in. Open less and love more.",
 }
 
 // Real reviews only, quoted with the person's permission. Never write one.
@@ -115,10 +125,6 @@ export const mission = {
   label: "Our mission",
   title: "We bring the people you love closer.",
   lead: "Open less and love more.",
-  heroImage: {
-    src: "/images/mission-hero.png",
-    label: "[Photo, 16:9: a phone face-down on a table between two cups or two sets of hands, no faces]",
-  },
   story: {
     lines: [
       "Picture your people. Your partner. The family who raised you. The friends who'd show up. The ones you'd get lost with on a trip. Each of them is close in a different way.",
@@ -189,11 +195,63 @@ export const pledge = {
   },
   promise: {
     title: "What we promise",
-    text: "Each year, part of what Honaru earns goes to a few people far from home. Sometimes that's a ticket back. Sometimes it's a seat pulled up at the table, so no one has to face a new city alone. [Draft: how we give back is still being confirmed.]",
+    text: "Each year, part of what Honaru earns goes to a few people far from home. Sometimes that's a ticket back. Sometimes it's a seat pulled up at the table, so no one has to face a new city alone.",
   },
   closing: {
     title: "Know someone far from home?",
     lead: "Someone who'd give a lot for a ticket home. Or maybe it's you, missing yours. Either way, we'd love to hear from you.",
+  },
+}
+
+/** Creators: what the program and Honaru are, why join, who we're after. No earnings figures here. */
+export const creators = {
+  label: "Honaru Creators",
+  title: "Make things about the people you love.",
+  lead: "Couples, families, friends, trips. If that's what you make, we'd love to make it with you.",
+  apply: "Apply",
+  intro: {
+    program: {
+      label: "The program",
+      question: "What is the Honaru Creators Program?",
+      answer: "A community of creators who make things with Honaru: stories about the people they love, told their way. We share your work, you share ours and we grow together.",
+    },
+    app: {
+      label: "The app",
+      question: "What is Honaru?",
+      answer: "One home for everything you share with your people. A Room for your partner, your family, your friends, your trips. Six apps for one relationship is five too many.",
+    },
+  },
+  perks: {
+    title: "Perks",
+    items: [
+      { icon: "phone", title: "A portfolio", text: "Your work, made with Honaru and shown as yours. Something real to point to." },
+      { icon: "heart", title: "Lifetime Purple+", text: "Everything Honaru has, for as long as Honaru does. On us." },
+      { icon: "people", title: "Earn alongside us", text: "When Honaru grows because of you, you grow with it." },
+      { icon: "shirt", title: "Exclusive Honaru merch", text: "Things you can't buy anywhere. Made for the people who made Honaru known." },
+      { icon: "megaphone", title: "Get featured on our socials", text: "Your work on Honaru's own channels, credited to you." },
+      { icon: "sparkle", title: "And more", text: "Early looks at what we're building. A say in what comes next. A few surprises along the way." },
+    ] satisfies { icon: IconName; title: string; text: string }[],
+  },
+  people: {
+    title: "Who we're looking for",
+    lead: "People who make others feel close.",
+    items: [
+      { title: "People-first storytellers", text: "Your best posts are about someone else. A partner, a parent, the friend who always shows up." },
+      { title: "Honest over loud", text: "You'd rather say one true thing than ten viral ones. Your audience trusts you for it." },
+      { title: "Far from someone", text: "You know what distance does to closeness and you talk about it like it matters." },
+    ],
+  },
+  faq: {
+    title: "Frequently Asked Questions",
+    items: [
+      { question: "Why should I apply?", answer: "You get a portfolio to point to, Purple+ for life and a share in what we build together. And you help people stay close to the ones they love." },
+      { question: "How long is the program?", answer: "All creators begin with a one-month trial where we see whether we're a good fit for each other and continue from there." },
+      { question: "Can I leave the program?", answer: "Yes. You can leave the program at any time." },
+    ],
+  },
+  closing: {
+    title: "Sound like you?",
+    lead: "Tell us who you are and what you make. A link to your work says more than a pitch.",
   },
 }
 
@@ -244,10 +302,10 @@ export const join = {
 export const contact = {
   lead: "Write to the inbox that fits. We read every message.",
   inboxes: [
-    { title: "Support", text: "Help with the app, your account, or something that isn't working.", email: "support@honaru.com" },
-    { title: "Everything else", text: "Collaborations, partnerships, press, creators and the curious.", email: site.email },
-    { title: "Careers", text: "Tell us who you are and what you'd love to build.", email: careers.email },
-  ],
+    { icon: "phone", title: "Support", text: "Help with the app, your account, or something that isn't working.", email: "support@honaru.com" },
+    { icon: "circles", title: "Everything else", text: "Collaborations, partnerships, press, creators and the curious.", email: site.email },
+    { icon: "people", title: "Careers", text: "Tell us who you are and what you'd love to build.", email: careers.email },
+  ] satisfies { icon: IconName; title: string; text: string; email: string }[],
 }
 
 /** One part of a legal page's section: a paragraph, a subheading, or a list of terms and what they mean. */

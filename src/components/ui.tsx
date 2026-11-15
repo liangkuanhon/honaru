@@ -1,5 +1,5 @@
 import { useId, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
-import { appIsLive, childSafety, cookies, deleteAccount, isPlaceholder, privacy, site, terms, type Policy, type PolicyBlock, type RoomId } from '../content'
+import { appIsLive, childSafety, cookies, deleteAccount, isPlaceholder, privacy, rooms, site, terms, type Policy, type PolicyBlock, type RoomId } from '../content'
 import { navigate, usePathname, type Path } from '../router'
 import { NewsletterForm } from './forms'
 import { Icon, type IconName } from './Icon'
@@ -35,6 +35,11 @@ export function ButtonLink({ to, variant = 'primary', children }: { to: Path; va
 /** A mailto link, or marked plain text while the address is a placeholder. */
 export function EmailLink({ email = site.email }: { email?: string }) {
   return isPlaceholder(email) ? <span className="placeholder">{email}</span> : <a href={`mailto:${email}`}>{email}</a>
+}
+
+/** A mailto link styled as the primary button, or marked plain text while the address is a placeholder. */
+export function EmailButton({ email = site.email, children }: { email?: string; children: ReactNode }) {
+  return isPlaceholder(email) ? <span className="placeholder">{email}</span> : <a href={`mailto:${email}`} className="button button--primary">{children}</a>
 }
 
 /** The opening block of an inner page: overline, one `h1`, optional lead, then content. */
@@ -82,6 +87,40 @@ export function Card({ title, children }: { title: string; children: ReactNode }
       <h3 className="headline">{title}</h3>
       <p>{children}</p>
     </article>
+  )
+}
+
+/**
+ * A card in the app's look (app DESIGN.md: Card, tool cards): a hairline frame, a glyph
+ * square, an optional label, a Newsreader title and the text.
+ */
+export function AppCard({ glyph, label, title, action, children }: { glyph?: ReactNode; label?: string; title: string; action?: ReactNode; children: ReactNode }) {
+  return (
+    <article className="app-card">
+      {glyph && <div className="app-card__glyph">{glyph}</div>}
+      {label && <p className="overline">{label}</p>}
+      <h3 className="headline">{title}</h3>
+      <p>{children}</p>
+      {action && <div className="app-card__action">{action}</div>}
+    </article>
+  )
+}
+
+/** A number in the glyph square ("01"), for cards that read as a sequence. */
+export function Numeral({ index }: { index: number }) {
+  return <span className="numeral">{String(index + 1).padStart(2, '0')}</span>
+}
+
+/** The four Rooms as small tinted squares, each in its own Room's colours. */
+export function RoomSquares() {
+  return (
+    <ul className="room-squares" aria-label="Rooms">
+      {rooms.map((room) => (
+        <li key={room.id} data-room={room.id} title={room.label}>
+          <Icon name={room.icon} />
+        </li>
+      ))}
+    </ul>
   )
 }
 

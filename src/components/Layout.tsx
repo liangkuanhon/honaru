@@ -10,6 +10,7 @@ type NavItem = { label: string } & ({ to: Path; popup?: never } | { to?: never; 
 const startNav: NavItem[] = [
   { label: 'Mission', to: '/mission' },
   { label: 'Pledge', to: '/pledge' },
+  { label: 'Creators', to: '/creators' },
 ]
 
 const endNav: NavItem[] = [
@@ -31,6 +32,7 @@ const footerNav: { heading: string; items: NavItem[] }[] = [
       { label: 'Home', to: '/' },
       { label: 'Mission', to: '/mission' },
       { label: 'Pledge', to: '/pledge' },
+      { label: 'Creators', to: '/creators' },
       { label: 'Careers', to: '/careers' },
       { label: 'Contact', to: '/contact' },
     ],
@@ -102,7 +104,8 @@ function SocialLinks() {
 }
 
 /**
- * The `data-tone` (and `data-room`) of the section under the header's bottom edge
+ * The `data-tone` (and `data-room`) of the top-level section under the header's bottom edge (a toned
+ * card inside a section, like a Room card, doesn't count)
  * (undefined over plain ground), and whether a full-bleed image covers the whole header. Rechecked once per frame
  * while scrolling or resizing, and on every route change.
  */
@@ -115,7 +118,7 @@ function useWhatIsUnder(header: RefObject<HTMLElement | null>) {
     function update() {
       frame = 0
       const { top: headerTop = 0, bottom: line = 0 } = header.current?.getBoundingClientRect() ?? {}
-      const section = Array.from(document.querySelectorAll<HTMLElement>('main [data-tone], footer[data-tone]')).find((element) => {
+      const section = Array.from(document.querySelectorAll<HTMLElement>('main > [data-tone], footer[data-tone]')).find((element) => {
         const { top, bottom } = element.getBoundingClientRect()
         return top < line && bottom > line
       })

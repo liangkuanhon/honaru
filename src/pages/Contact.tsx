@@ -1,18 +1,21 @@
-import { EmailLink, Page, Section } from '../components/ui'
+import { Icon } from '../components/Icon'
+import { AppCard, CardGrid, EmailLink, Screen } from '../components/ui'
 import { contact } from '../content'
 
-/** One inbox each for support, careers and everything else. */
+/** One card per inbox: support, everything else, careers. */
 export function Contact() {
   return (
-    <Page overline="Contact" title="Say hello" lead={contact.lead}>
-      {contact.inboxes.map((inbox) => (
-        <Section key={inbox.email} title={inbox.title}>
-          <p>{inbox.text}</p>
-          <p>
-            <EmailLink email={inbox.email} />
-          </p>
-        </Section>
-      ))}
-    </Page>
+    <Screen>
+      <p className="overline">Contact</p>
+      <h1 className="hero__tagline">Say hello</h1>
+      <p className="lead">{contact.lead}</p>
+      <CardGrid row>
+        {contact.inboxes.map((inbox) => (
+          <AppCard key={inbox.email} glyph={<Icon name={inbox.icon} />} title={inbox.title} action={<EmailLink email={inbox.email} />}>
+            {inbox.text}
+          </AppCard>
+        ))}
+      </CardGrid>
+    </Screen>
   )
 }

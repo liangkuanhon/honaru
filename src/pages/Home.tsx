@@ -1,5 +1,5 @@
 import { ButtonLink, Illustration, Mark, Screen } from '../components/ui'
-import { problem, rooms, site } from '../content'
+import { problem, problemTabs, rooms, site } from '../content'
 
 // The track slides left by one set, then restarts. Each slide is a quarter of the viewport
 // (styles.css), so one set of the four Rooms fills it; three sets keep the screen full
@@ -47,6 +47,11 @@ export function Home() {
 
       <Screen tone="ink">
         <h2 className="title">Sound familiar?</h2>
+        <ul className="tab-chips" aria-hidden="true">
+          {problemTabs.map((tab) => (
+            <li key={tab}>{tab}</li>
+          ))}
+        </ul>
         {problem.map((line) => (
           <p key={line} className="statement">
             {line}

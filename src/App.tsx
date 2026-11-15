@@ -3,6 +3,7 @@ import { Layout } from './components/Layout'
 import { Careers } from './pages/Careers'
 import { ChildSafety } from './pages/ChildSafety'
 import { Contact } from './pages/Contact'
+import { Creators } from './pages/Creators'
 import { Cookies } from './pages/Cookies'
 import { DeleteAccount } from './pages/DeleteAccount'
 import { Home } from './pages/Home'
@@ -20,6 +21,7 @@ const routes: Record<Path, { title: string; page: ComponentType }> = {
   '/': { title: 'Honaru · People, not tabs.', page: Home },
   '/mission': { title: 'Mission · Honaru', page: Mission },
   '/pledge': { title: 'Pledge · Honaru', page: Pledge },
+  '/creators': { title: 'Creators · Honaru', page: Creators },
   '/careers': { title: 'Careers · Honaru', page: Careers },
   '/rooms': { title: 'Rooms · Honaru', page: Rooms },
   '/contact': { title: 'Contact · Honaru', page: Contact },

@@ -15,7 +15,7 @@ Owner direction (2026-10-17), which overrides DESIGN.md where they differ:
   hero (the belief), the problem as one human moment, the four Rooms as a looping
   teaser. Features belong in the app; detail lives on its own
   page, never in more home sections.
-- Header: Mission and Pledge on the left, brand centred, Download and Careers on the
+- Header: Mission, Pledge and Creators on the left, brand centred, Download and Careers on the
   right (Download is a hover card, not a page). Footer (ink): brand, X / Instagram /
   TikTok icons and copyright on the left; Index and Legal links on the right.
 - **Brand Kit v6 (2026-11-07; the kit and its logo files live in the app repo).** Ground
@@ -45,13 +45,14 @@ src/
 ├── content.ts          all copy and data (belief, Rooms, reviews, mission, pledge, stores)
 ├── styles.css          tokens and every style
 ├── components/
-│   ├── ui.tsx          Link, ButtonLink, Screen, Page, Section, Card, CardGrid, Cards,
-│   │                   Mark, Logo, Brand, StoreBadges, GetApp, Illustration, EmailLink,
+│   ├── ui.tsx          Link, ButtonLink, EmailButton, Screen, Page, Section, Card, AppCard,
+│   │                   CardGrid, Cards, Mark, Logo, Brand, StoreBadges, GetApp,
+│   │                   Illustration, EmailLink,
 │   │                   PolicyPage
 │   ├── Layout.tsx      header, <main>, footer
 │   ├── forms.tsx       NewsletterForm (useForm hook, Field)
 │   └── Icon.tsx        line icons
-└── pages/              Home, Mission, Pledge, Careers, Rooms, Contact,
+└── pages/              Home, Mission, Pledge, Creators, Careers, Rooms, Contact,
                         Privacy, Terms, Cookies, DeleteAccount, ChildSafety, NotFound
 ```
 
@@ -89,14 +90,22 @@ yarn lint && yarn build    # both must pass before reporting work done
   and in every Room. `data-room={room.id}` sets the Room tokens, keyed by `RoomId` in
   `content.ts` (default Rose, only as a default); never key colours off a label. No gradients, shadows or blur; tints
   only as a Room wash, never as general
-  panels; separate things with space, not boxes. Radius 12px (buttons fully round); 1px
+  panels; separate things with space, not boxes. Radius 12px (buttons fully round; `AppCard` and `.framed-list`, in the app's
+  card look, take `--radius-card` 24px); 1px
   borders.
+- Page looks (owner, 2026-11-15): every page but Legal uses the app's card look
+  (`AppCard`, `.framed-list`, `.quote-card`, 24px frames on `--line`), each in its own way:
+  Home the six apps as tab chips, Mission a manifesto (numbered cards, framed quote),
+  Pledge a centred letter, Careers numbered trait cards, Rooms one tinted card per Room led
+  by a human moment from STORY.md (feelings, never feature lists), Contact a card per inbox, Creators intro cards and a two-column FAQ. Legal pages
+  (`PolicyPage`, `/cookies`) stay as they are.
 - Tones: home screens alternate ground and ink (`<Screen tone="ink">` sets
   `data-tone`, which swaps the role tokens to ground on ink). The sticky header takes
   the tone of the section beneath it, and turns transparent while a full-bleed image
   covers it (`useWhatIsUnder` in `Layout.tsx`). Inner pages are ground.
   `<Screen room={id}>` washes a screen in that Room's tint (`data-tone="room"`); the
-  header copies its `data-room` too. Only `/rooms` uses it.
+  header copies its `data-room` too. No page uses it now; `/rooms` puts `data-tone="room"`
+  on its cards, and the header reads only top-level sections.
 - Contrast (checked 2026-11-06): ink and ground are 17:1; Purple on ground 8.7:1, Purple
   Light on ink 6.9:1 (Purple on ink is 2.0:1, never). Each accent-text shade is 7.5:1+ on
   its tint and 8.5:1+ on ground. Room accents are only 1.7-1.8:1 on ground: fills, frames
@@ -131,16 +140,19 @@ yarn lint && yarn build    # both must pass before reporting work done
   "seamless" or "all-in-one".
 - Reviews are real, quoted with permission, or stay as placeholders.
 - Home, `/mission` and `/pledge` are built from `Screen`s, alternating ground and ink.
-  Mission follows the owner's brief (2026-10-17): the mission over a full-bleed 16:9
-  image, why we exist (one scene, with a 3:2 illustration), two numbered promises,
-  "how we decide" pull quote over a 21:9 strip, then "Honaru started with a real reason"
+  Mission follows the owner's brief (2026-10-17): the mission as a plain text hero (no
+  image, owner 2026-11-15), why we exist (one scene, with a 3:2 illustration), two numbered promises,
+  "how we decide" pull quote in a framed card, then "Honaru started with a real reason"
   linking to the founder's story on `/pledge`, and the waitlist. The promises (one Room
   per relationship, never selling data) are the owner's commitments; do not soften or add to them.
 - Pledge follows the owner's rewrite (2026-10-17): "Giving back" hero, why this matters
   to me (the founder's own words, never written for them), what we'll do, closing. No
   reporting section until giving back has actually started. Never commit to a percentage: each year a few people far from home are
-  chosen. The giving-back ideas stay marked as a draft until confirmed; recipients are
+  chosen. The draft marker was removed by the owner (2026-11-15); recipients are
   named only with their permission.
+- Creators: hero with Apply and two intro `AppCard`s (the program, Honaru), perks (a
+  portfolio, lifetime Purple+, earn alongside us, merch, featured on socials, and more), who we're looking for, a two-column FAQ,
+  closing; Apply mails hello@. No earnings figures or code mechanics.
 - Careers: hero, who we hope to meet, how we work (with a button to `/mission`), open
   roles, closing. The traits we look for are the owner's (2026-10-25): empathetic, high
   agency, strong ownership.
@@ -186,4 +198,3 @@ yarn lint && yarn build    # both must pass before reporting work done
 - [ ] Choose a form backend and set the endpoints.
 - [ ] Real reviews, social profile URLs (now google.com placeholders).
 - [ ] Founder's story and photo, pledge details, careers copy and legal text.
-- [ ] The Friends Room's copy (mood and text are placeholders in `rooms` in `content.ts`).
