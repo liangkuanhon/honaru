@@ -23,6 +23,9 @@ const icons = {
   tiktok: (
     <path d="M13 3.5h3a4.5 4.5 0 0 0 4.5 4.5v3a7.5 7.5 0 0 1-4.5-1.5V15a5.5 5.5 0 1 1-5.5-5.5v3a2.5 2.5 0 1 0 2.5 2.5Z" />
   ),
+  youtube: (
+    <path d="M6 5.5h12A3.5 3.5 0 0 1 21.5 9v6a3.5 3.5 0 0 1-3.5 3.5H6A3.5 3.5 0 0 1 2.5 15V9A3.5 3.5 0 0 1 6 5.5ZM10 9.2v5.6l5-2.8Z" />
+  ),
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof icons

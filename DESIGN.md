@@ -49,7 +49,7 @@ This site is not the product. The Rooms live only in the mobile app.
 
 Header: Mission and Pledge on the left, the brand centred, Download and Careers on the
 right; Download is not a page, only a hover card with the App Store QR code. Footer
-(ink): brand, X / Instagram / TikTok icons and copyright on the left; Index and Legal links on the right.
+(ink): brand, X / Instagram / TikTok / YouTube icons and copyright on the left; Index and Legal links on the right.
 
 | Route | Screens |
 | --- | --- |

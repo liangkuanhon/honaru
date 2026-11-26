@@ -14,6 +14,7 @@ export const site = {
     { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/honaruapp/" },
     { name: "TikTok", icon: "tiktok", url: "https://www.tiktok.com/@honaruapp" },
     { name: "X", icon: "x", url: "https://www.x.com/honaruapp" },
+    { name: "YouTube", icon: "youtube", url: "https://www.youtube.com/@honaruapp" },
   ] satisfies { name: string; icon: IconName; url: string }[],
   stores: {
     appStore: null as string | null,
@@ -587,7 +588,7 @@ export const privacy: Policy = {
             { term: "A new owner", text: "If Honaru is merged, sold or restructured, your data may pass to the new owner and this policy keeps applying to it. We'll tell you before that happens." },
           ],
         },
-        { text: "Our Instagram, TikTok and X links take you to those services, which follow their own privacy policies." },
+        { text: "Our Instagram, TikTok, X and YouTube links take you to those services, which follow their own privacy policies." },
       ],
     },
     {

@@ -17,7 +17,7 @@ Owner direction (2026-10-17), which overrides DESIGN.md where they differ:
   page, never in more home sections.
 - Header: Mission, Pledge and Creators on the left, brand centred, Download and Careers on the
   right (Download is a hover card, not a page). Footer (ink): brand, X / Instagram /
-  TikTok icons and copyright on the left; Index and Legal links on the right.
+  TikTok / YouTube icons and copyright on the left; Index and Legal links on the right.
 - **Brand Kit v6 (2026-11-07; the kit and its logo files live in the app repo).** Ground
   #FAF8F5 background, ink #17151C text, Honaru Purple #4A3A8C for buttons, links and focus
   (Purple Light on ink). Couple is Rose, Family Marigold, Friends Myosotis, Travel Sage,
