@@ -393,7 +393,6 @@ h3,
 }
 
 .nav-links a,
-.nav-links button,
 .footer-links a {
   display: inline-flex;
   align-items: center;
@@ -402,20 +401,13 @@ h3,
   font-weight: 500;
 }
 
-.nav-links button {
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: default;
-}
-
 .nav-links a[aria-current='page'] {
   color: var(--accent);
   text-decoration: underline;
 }
 
-/* Hover card under a nav button (the Download QR code). Only where a pointer can hover;
-   it leads nowhere, so touch shows nothing. */
+/* Hover card under a nav link (the Download QR code). Only where a pointer can hover;
+   on touch the link itself goes to the store. */
 .nav-popup {
   position: relative;
 }
@@ -429,9 +421,10 @@ h3,
   gap: 12px;
   inline-size: 200px;
   padding: 16px;
-  border: 1px solid var(--fg);
-  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
   background: var(--bg);
+  text-align: center;
 }
 
 @media (hover: hover) {
@@ -442,12 +435,9 @@ h3,
 }
 
 .qr {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
+  display: block;
   inline-size: 100%;
-  border: 1px dashed var(--fg);
-  border-radius: var(--radius);
+  block-size: auto;
 }
 
 @media (max-width: 420px) {

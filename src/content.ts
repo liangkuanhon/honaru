@@ -18,7 +18,7 @@ export const site = {
   ] satisfies { name: string; icon: IconName; url: string }[],
   stores: {
     appStore: null as string | null,
-    googlePlay: null as string | null,
+    googlePlay: "https://play.google.com/store/apps/details?id=com.honaru.app" as string | null,
   },
 }
 
@@ -297,6 +297,14 @@ export const join = {
   lead: "Someone saved you a place in their Room. Open the invite in Honaru to join.",
   open: "Open in Honaru",
   noApp: "No Honaru yet? Get the app, then tap the invite link again. Invites work until Sunday night, Singapore time.",
+}
+
+/** /get: where the Download QR code lands. iPhones wait here until the App Store listing exists. */
+export const get = {
+  title: "Taking you to the store.",
+  lead: "If nothing happens, pick your store below.",
+  soonTitle: "Coming soon to the App Store.",
+  soonLead: "Honaru is on Google Play today. The iPhone app isn't listed yet.",
 }
 
 /** /contact: no form, one inbox per kind of message. */

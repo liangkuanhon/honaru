@@ -6,6 +6,7 @@ import { Contact } from './pages/Contact'
 import { Creators } from './pages/Creators'
 import { Cookies } from './pages/Cookies'
 import { DeleteAccount } from './pages/DeleteAccount'
+import { Get } from './pages/Get'
 import { Home } from './pages/Home'
 import { Join } from './pages/Join'
 import { Mission } from './pages/Mission'
@@ -25,6 +26,7 @@ const routes: Record<Path, { title: string; page: ComponentType }> = {
   '/careers': { title: 'Careers · Honaru', page: Careers },
   '/rooms': { title: 'Rooms · Honaru', page: Rooms },
   '/contact': { title: 'Contact · Honaru', page: Contact },
+  '/get': { title: 'Get the app · Honaru', page: Get },
   '/privacy': { title: 'Privacy Policy · Honaru', page: Privacy },
   '/terms': { title: 'Terms of Use · Honaru', page: Terms },
   '/cookies': { title: 'Cookie Policy · Honaru', page: Cookies },

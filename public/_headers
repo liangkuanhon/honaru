@@ -13,6 +13,10 @@
 /join/*
   X-Robots-Tag: noindex
 
+# A redirect to the stores, not a page worth indexing.
+/get
+  X-Robots-Tag: noindex
+
 # Vite fingerprints these file names, so they can be cached forever.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

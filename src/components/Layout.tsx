@@ -4,8 +4,8 @@ import { usePathname, type Path } from '../router'
 import { Icon } from './Icon'
 import { Brand, Link } from './ui'
 
-/** A link to a route, or a trigger that only reveals its `popup` (no page behind it). */
-type NavItem = { label: string } & ({ to: Path; popup?: never } | { to?: never; popup: ReactNode })
+/** A link to a route; with a `popup`, hovering or focusing the link also shows that panel. */
+type NavItem = { label: string; to: Path; popup?: ReactNode }
 
 const startNav: NavItem[] = [
   { label: 'Mission', to: '/mission' },
@@ -14,7 +14,7 @@ const startNav: NavItem[] = [
 ]
 
 const endNav: NavItem[] = [
-  { label: 'Download', popup: <DownloadQr /> },
+  { label: 'Download', to: '/get', popup: <DownloadQr /> },
   { label: 'Careers', to: '/careers' },
 ]
 
@@ -52,38 +52,26 @@ const footerNav: { heading: string; items: NavItem[] }[] = [
   },
 ]
 
-/** Links; a `popup` item is a button that shows its panel on hover or focus (pointer devices only). */
+/** Links; a `popup` item also shows its panel on hover or focus (pointer devices only). */
 function NavList({ items, className, labelledBy }: { items: NavItem[]; className: string; labelledBy?: string }) {
   return (
     <ul className={className} aria-labelledby={labelledBy}>
       {items.map((item) => (
         <li key={item.label} className={item.popup ? 'nav-popup' : undefined}>
-          {item.to ? (
-            <Link to={item.to}>{item.label}</Link>
-          ) : (
-            <>
-              <button type="button" aria-describedby={`popup-${item.label.toLowerCase()}`}>
-                {item.label}
-              </button>
-              <div className="nav-popup__panel" id={`popup-${item.label.toLowerCase()}`}>
-                {item.popup}
-              </div>
-            </>
-          )}
+          <Link to={item.to}>{item.label}</Link>
+          {item.popup && <div className="nav-popup__panel">{item.popup}</div>}
         </li>
       ))}
     </ul>
   )
 }
 
-/** QR code to the App Store, for desktop visitors. A placeholder until the listing exists. */
+/** QR code to honaru.com/get, which sends each phone to its own store (pages/Get.tsx). Drawn on ground, so it scans on ink too. */
 function DownloadQr() {
   return (
     <>
-      <div className="qr">
-        <span className="caption placeholder">[App Store QR code]</span>
-      </div>
-      <p className="caption">{site.stores.appStore ? 'Scan to get Honaru' : 'Coming soon to the App Store'}</p>
+      <img className="qr" src="/images/download-qr.svg" alt="QR code for honaru.com/get" width="168" height="168" />
+      <p className="caption">Scan to download</p>
     </>
   )
 }
