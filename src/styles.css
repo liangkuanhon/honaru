@@ -19,7 +19,7 @@
 :root {
   color-scheme: light;
 
-  /* Palette. The only hex values in the codebase, apart from favicon.svg and theme-color. */
+  /* Palette. The only hex values in the codebase, apart from theme-color. */
   --ground: #faf8f5;
   --ink: #17151c; /* 17:1 with ground either way */
   /* Honaru Purple: 8.7:1 with ground, but only 2.0:1 on ink, where Purple Light (6.9:1) takes over. */

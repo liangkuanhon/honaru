@@ -37,7 +37,7 @@ Owner direction (2026-10-17), which overrides DESIGN.md where they differ:
 ```text
 index.html              the only HTML file
 STORY.md                background for copy: what Honaru is, who it's for, the voice
-public/                 _headers, favicon, Newsreader + DM Sans (woff2), og.png
+public/                 _headers, favicon.png, Newsreader + DM Sans (woff2), og.png
 src/
 ├── main.tsx            mounts <App />
 ├── App.tsx             route table: Record<Path, { title, page }>

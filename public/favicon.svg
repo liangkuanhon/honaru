@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="271.88 230.00 536.25 620.00">
-  <defs><clipPath id="back"><path d="M271.875 850 V408.75 A178.75 178.75 0 0 1 629.375 408.75 V850 Z"/></clipPath></defs>
-  <path d="M450.625 850 V498.125 A178.75 178.75 0 0 1 808.125 498.125 V850 Z" fill="#C3B5F1"/>
-  <path d="M271.875 850 V408.75 A178.75 178.75 0 0 1 629.375 408.75 V850 Z" fill="#4A3A8C"/>
-  <path d="M450.625 850 V498.125 A178.75 178.75 0 0 1 808.125 498.125 V850 Z" fill="#2F2560" clip-path="url(#back)"/>
-</svg>

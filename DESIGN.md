@@ -73,7 +73,7 @@ Minimal and inviting, in the spirit of locket.com. Calm, like a letter from a fr
 From Brand Kit v6 (2026-11-07; the kit, its logo files and `src/theme/tokens.ts` live in the
 app repo): ground and ink, Honaru Purple as the one brand accent, and one colour family per
 Room. The palette is defined once, in `:root` in `src/styles.css`; nothing else holds a hex
-value except `public/favicon.svg` (the kit's mark file as is) and `theme-color` in
+value except `public/favicon.png` (the kit's mark rendered as is, 192px, transparent) and `theme-color` in
 `index.html`, which can't read CSS.
 
 **Core**
