@@ -9,7 +9,12 @@ export function joinToken(pathname: string): string | null {
   return /^\/join\/([^/]+)$/.exec(pathname)?.[1] ?? null
 }
 
-const NAVIGATE = 'honaru:navigate'
+/** The creator code in `/c/<code>`, in capitals, or null for any other path. The app checks it, not the site. */
+export function creatorCode(pathname: string): string | null {
+  return /^\/c\/([A-Za-z0-9]{3,20})$/.exec(pathname)?.[1].toUpperCase() ?? null
+}
+
+const NAVIGATE ='honaru:navigate'
 
 function subscribe(onChange: () => void) {
   window.addEventListener('popstate', onChange)

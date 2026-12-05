@@ -365,6 +365,14 @@ export const join = {
   noApp: "No Honaru yet? Get the app, then tap the invite link again. Invites work until Sunday night, Singapore time.",
 }
 
+/** /c/<code>: where a creator's link lands when the app doesn't open it. */
+export const creatorLink = {
+  title: "Support a creator.",
+  lead: (code: string) => `Their code is ${code}. Open it in Honaru and tap Save.`,
+  open: "Open in Honaru",
+  noApp: (code: string) => `No Honaru yet? Get the app, then tap this link again, or enter ${code} in Settings under Creator code.`,
+}
+
 /** /get: where the Download QR code lands. iPhones wait here until the App Store listing exists. */
 export const get = {
   title: "Taking you to the store.",

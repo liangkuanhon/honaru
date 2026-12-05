@@ -13,6 +13,10 @@
 /join/*
   X-Robots-Tag: noindex
 
+# A creator's link is for the app, not for search results.
+/c/*
+  X-Robots-Tag: noindex
+
 # A redirect to the stores, not a page worth indexing.
 /get
   X-Robots-Tag: noindex

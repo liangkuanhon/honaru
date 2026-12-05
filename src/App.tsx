@@ -3,6 +3,7 @@ import { Layout } from './components/Layout'
 import { Careers } from './pages/Careers'
 import { ChildSafety } from './pages/ChildSafety'
 import { Contact } from './pages/Contact'
+import { CreatorLink } from './pages/CreatorLink'
 import { Creators } from './pages/Creators'
 import { Cookies } from './pages/Cookies'
 import { DeleteAccount } from './pages/DeleteAccount'
@@ -15,7 +16,7 @@ import { Pledge } from './pages/Pledge'
 import { Privacy } from './pages/Privacy'
 import { Rooms } from './pages/Rooms'
 import { Terms } from './pages/Terms'
-import { joinToken, usePathname, type Path } from './router'
+import { creatorCode, joinToken, usePathname, type Path } from './router'
 
 // Record<Path, …> makes the compiler insist every route in router.ts has a page.
 const routes: Record<Path, { title: string; page: ComponentType }> = {
@@ -39,8 +40,9 @@ export function App() {
   const pathname = usePathname()
   const token = joinToken(pathname)
   const route = routes[pathname as Path] ?? { title: 'Not found · Honaru', page: NotFound }
-  // /join/<token> is the one route with a parameter, so it sits outside the table.
-  const title = token ? 'Join · Honaru' : route.title
+  const code = creatorCode(pathname)
+  // /join/<token> and /c/<code> are the routes with a parameter, so they sit outside the table.
+  const title = token ? 'Join · Honaru' : code ? 'Support a creator · Honaru' : route.title
 
   useEffect(() => {
     document.title = title
@@ -48,7 +50,7 @@ export function App() {
 
   return (
     <Layout>
-      {token ? <Join token={token} /> : <route.page />}
+      {token ? <Join token={token} /> : code ? <CreatorLink code={code} /> : <route.page />}
     </Layout>
   )
 }
