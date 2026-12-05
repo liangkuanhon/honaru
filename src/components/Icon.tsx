@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 // Line icons on a 24px grid; stroke and colour come from `.icon` in styles.css.
 const icons = {
+  chevron: <path d="m6 9 6 6 6-6" />,
   heart: <path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z" />,
   house: <path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20" />,
   plane: (

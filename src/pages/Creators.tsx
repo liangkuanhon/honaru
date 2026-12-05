@@ -1,10 +1,17 @@
 import { Icon } from '../components/Icon'
-import { AppCard, CardGrid, EmailButton, EmailLink, Mark, RoomSquares, Screen } from '../components/ui'
+import { CreatorForm } from '../components/forms'
+import { AppCard, CardGrid, EmailLink, Mark, RoomSquares, Screen } from '../components/ui'
 import { creators } from '../content'
 
-/** What the program and Honaru are, why join, who we hope to meet, questions, and where to apply. */
+const numbered = (index: number) => String(index + 1).padStart(2, '0')
+
+/**
+ * What the program and Honaru are, why join, the terms in the open, who we hope to meet,
+ * questions, and the application. The agreement is sent after approval, never from here.
+ */
 export function Creators() {
   const { program, app } = creators.intro
+  const { terms, closing } = creators
 
   return (
     <>
@@ -12,7 +19,14 @@ export function Creators() {
         <p className="overline">{creators.label}</p>
         <h1 className="hero__tagline">{creators.title}</h1>
         <p className="lead">{creators.lead}</p>
-        <EmailButton>{creators.apply}</EmailButton>
+        <div className="button-row">
+          <a href="#apply" className="button button--primary">
+            {creators.apply}
+          </a>
+          <a href="#terms" className="button button--secondary">
+            {creators.seeTerms}
+          </a>
+        </div>
         <CardGrid>
           <AppCard glyph={<Mark />} label={program.label} title={program.question}>
             {program.answer}
@@ -27,14 +41,54 @@ export function Creators() {
         <h2 className="title">{creators.perks.title}</h2>
         <CardGrid>
           {creators.perks.items.map((perk, index) => (
-            <AppCard key={perk.title} glyph={<Icon name={perk.icon} />} label={String(index + 1).padStart(2, '0')} title={perk.title}>
+            <AppCard key={perk.title} glyph={<Icon name={perk.icon} />} label={numbered(index)} title={perk.title}>
               {perk.text}
             </AppCard>
           ))}
         </CardGrid>
       </Screen>
 
-      <Screen>
+      <Screen id="terms">
+        <p className="overline">{terms.label}</p>
+        <h2 className="title">{terms.title}</h2>
+        <p className="lead">{terms.lead}</p>
+        <CardGrid>
+          {terms.tiers.map((tier) => (
+            <article key={tier.label} className="app-card">
+              <p className="overline">{tier.label}</p>
+              <h3 className="tier__share">{tier.share}</h3>
+              <p>{tier.text}</p>
+            </article>
+          ))}
+        </CardGrid>
+        <div className="split split--top">
+          <div className="prose">
+            <h3 className="headline">{terms.example.title}</h3>
+            <ul className="framed-list framed-list--rows">
+              {terms.example.rows.map((row) => (
+                <li key={row.label}>
+                  <span>{row.label}</span>
+                  <span>{row.amount}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="caption">{terms.example.note}</p>
+          </div>
+          <div className="prose">
+            <h3 className="headline">{terms.rules.title}</h3>
+            <ul className="framed-list">
+              {terms.rules.items.map((rule) => (
+                <li key={rule.title}>
+                  <strong>{rule.title}</strong>
+                  <p>{rule.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Screen>
+
+      <Screen tone="ink">
         <div className="split split--top">
           <div className="prose">
             <h2 className="title">{creators.people.title}</h2>
@@ -51,29 +105,44 @@ export function Creators() {
         </div>
       </Screen>
 
-      <Screen tone="ink">
+      <Screen>
         <div className="faq">
           <h2 className="title">{creators.faq.title}</h2>
-          <dl className="faq__list">
+          <div className="faq__list">
             {creators.faq.items.map((item) => (
-              <div key={item.question}>
-                <dt className="headline">{item.question}</dt>
-                <dd>{item.answer}</dd>
-              </div>
+              <details key={item.question} name="creators-faq">
+                <summary>
+                  <h3 className="headline">{item.question}</h3>
+                  <Icon name="chevron" />
+                </summary>
+                <p>{item.answer}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </div>
       </Screen>
 
-      <Screen>
-        <div className="closing">
-          <Mark className="closing__mark" />
-          <h2 className="title">{creators.closing.title}</h2>
-          <p className="lead">{creators.closing.lead}</p>
-          <EmailButton>{creators.apply}</EmailButton>
-          <p>
-            <EmailLink />
-          </p>
+      <Screen id="apply" tone="ink">
+        <div className="split split--top">
+          <div className="prose">
+            <h2 className="title">{closing.title}</h2>
+            <p className="lead">{closing.lead}</p>
+            <ol className="framed-list">
+              {closing.steps.map((step, index) => (
+                <li key={step.title}>
+                  <p className="overline">{numbered(index)}</p>
+                  <h3 className="headline">{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="prose">
+            <CreatorForm />
+            <p className="caption">
+              {creators.form.note} <EmailLink />
+            </p>
+          </div>
         </div>
       </Screen>
     </>

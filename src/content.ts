@@ -204,12 +204,20 @@ export const pledge = {
   },
 }
 
-/** Creators: what the program and Honaru are, why join, who we're after. No earnings figures here. */
+/**
+ * Creators: what the program and Honaru are, why join, the terms in the open, who we're
+ * after, and the application. The terms say what the app does (app repo,
+ * docs/features/creators.md): 25% from the start, 35% from 26 paying members, 50% from 151;
+ * share = price x (1 - tax - store commission) x percent; paid by hand once a month; a
+ * refund takes its share back. Change them only when the app changes. The example's price
+ * and rates are an illustration. The agreement is sent only after approval, never from here.
+ */
 export const creators = {
   label: "Honaru Creators",
   title: "Make things about the people you love.",
   lead: "Couples, families, friends, trips. If that's what you make, we'd love to make it with you.",
   apply: "Apply",
+  seeTerms: "See the terms",
   intro: {
     program: {
       label: "The program",
@@ -227,11 +235,41 @@ export const creators = {
     items: [
       { icon: "phone", title: "A portfolio", text: "Your work, made with Honaru and shown as yours. Something real to point to." },
       { icon: "heart", title: "Lifetime Purple+", text: "Everything Honaru has, for as long as Honaru does. On us." },
-      { icon: "people", title: "Earn alongside us", text: "When Honaru grows because of you, you grow with it." },
+      { icon: "people", title: "Earn alongside us", text: "A share of every purchase made with your code. The numbers are on this page." },
       { icon: "shirt", title: "Exclusive Honaru merch", text: "Things you can't buy anywhere. Made for the people who made Honaru known." },
       { icon: "megaphone", title: "Get featured on our socials", text: "Your work on Honaru's own channels, credited to you." },
       { icon: "sparkle", title: "And more", text: "Early looks at what we're building. A say in what comes next. A few surprises along the way." },
     ] satisfies { icon: IconName; title: string; text: string }[],
+  },
+  terms: {
+    label: "The terms",
+    title: "What you earn, in the open.",
+    lead: "These are the numbers every creator gets.",
+    tiers: [
+      { label: "Tier 01", share: "25%", text: "Where everyone starts. Your share of every purchase made with your code." },
+      { label: "Tier 02", share: "35%", text: "From 26 paying members on your code." },
+      { label: "Tier 03", share: "50%", text: "From 151. Half of what reaches us is yours." },
+    ],
+    example: {
+      title: "One purchase, followed through",
+      rows: [
+        { label: "A member pays", amount: "US$10.00" },
+        { label: "The store keeps its cut (say 15%)", amount: "−US$1.50" },
+        { label: "Sales tax, where it applies (say 9%)", amount: "−US$0.90" },
+        { label: "What reaches Honaru", amount: "US$7.60" },
+        { label: "Your share at 25%", amount: "US$1.90" },
+      ],
+      note: "An illustration, not a price list. The store's cut and the tax change with the store and the country; we use the real ones for each payment.",
+    },
+    rules: {
+      title: "The rules",
+      items: [
+        { title: "After store fees and tax", text: "Your share is worked out on what reaches Honaru, never the sticker price." },
+        { title: "Every payment counts", text: "First purchases and renewals alike, Purple and Purple+, for the year a member's code runs. Free trials earn nothing." },
+        { title: "Payouts", text: "Once a month, after the month has closed." },
+        { title: "Refunds", text: "If a member is refunded, the share for that payment comes back out of your month." },
+      ],
+    },
   },
   people: {
     title: "Who we're looking for",
@@ -247,12 +285,40 @@ export const creators = {
     items: [
       { question: "Why should I apply?", answer: "You get a portfolio to point to, Purple+ for life and a share in what we build together. And you help people stay close to the ones they love." },
       { question: "How long is the program?", answer: "All creators begin with a one-month trial where we see whether we're a good fit for each other and continue from there." },
+      { question: "When do I see the agreement?", answer: "Once our team has checked your accounts and thinks you're a good fit. Nothing is signed before then." },
       { question: "Can I leave the program?", answer: "Yes. You can leave the program at any time." },
     ],
   },
   closing: {
     title: "Sound like you?",
-    lead: "Tell us who you are and what you make. A link to your work says more than a pitch.",
+    lead: "Three things and you've applied. No contract to read first.",
+    steps: [
+      { title: "Tell us where you post", text: "Your handles, the code you'd like and an email." },
+      { title: "We look at your work", text: "A person, not a filter." },
+      { title: "You're in", text: "We'll send you the final details." },
+    ],
+  },
+  form: {
+    title: "Apply",
+    hint: "One handle is enough. Add the others if you post there.",
+    handles: [
+      { name: "tiktok", label: "TikTok" },
+      { name: "instagram", label: "Instagram" },
+      { name: "youtube", label: "YouTube" },
+    ],
+    code: "Preferred creator code",
+    email: "Email",
+    submit: "Apply",
+    sending: "Sending…",
+    note: "Or write to us:",
+    subject: "Creator application",
+    success: "Got it. We'll look at your work and reply by email.",
+    mailed: "Your email app should have opened with your details. Send it and you've applied.",
+    errors: {
+      handle: "Add at least one handle so we can see your work.",
+      code: "Tell us the code you'd like.",
+      email: "Enter an email address, like name@example.com.",
+    },
   },
 }
 

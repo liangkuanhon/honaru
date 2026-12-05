@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react'
-import { site } from '../content'
+import { creators, site } from '../content'
 
 // Form backend not chosen yet (a form service or a Cloudflare Pages Function). Each form
 // posts JSON to its endpoint; set them as build variables.
@@ -15,9 +15,16 @@ type Errors = Record<string, string>
 
 /**
  * Validates, then posts the form. With no endpoint the dev server fakes success; a
- * production build shows the email fallback rather than claim data was saved.
+ * production build shows the email fallback rather than claim data was saved. A form with
+ * no endpoint of its own (`kind` null) passes `handOver` to send the details another way;
+ * it returns the message to show, and the form keeps its values in case that did not work.
  */
-function useForm(kind: keyof typeof endpoints, validate: (data: Record<string, string>) => Errors, success: string) {
+function useForm(
+  kind: keyof typeof endpoints | null,
+  validate: (data: Record<string, string>) => Errors,
+  success: string,
+  handOver?: (payload: Record<string, string>) => string,
+) {
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<Status>({ state: 'idle' })
 
@@ -36,7 +43,7 @@ function useForm(kind: keyof typeof endpoints, validate: (data: Record<string, s
 
     setStatus({ state: 'sending' })
     const { [HONEYPOT]: trap, ...payload } = data
-    const endpoint = endpoints[kind]
+    const endpoint = kind && endpoints[kind]
     try {
       if (trap) {
         // A bot filled the hidden field: pretend it worked and send nothing.
@@ -47,6 +54,9 @@ function useForm(kind: keyof typeof endpoints, validate: (data: Record<string, s
           body: JSON.stringify(payload),
         })
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      } else if (handOver) {
+        setStatus({ state: 'success', message: handOver(payload) })
+        return
       } else if (import.meta.env.DEV) {
         await new Promise((resolve) => setTimeout(resolve, 500))
       } else {
@@ -121,6 +131,56 @@ export function NewsletterForm() {
           {sending ? 'Joining…' : 'Join'}
         </button>
       </div>
+      <FormFooter status={status} />
+    </form>
+  )
+}
+
+/**
+ * The creator application: where they post, the code they'd like and an email. It posts
+ * nowhere (owner, 2026-12-05): submitting opens the visitor's email app with the details
+ * filled in, so nothing is reported as received that was not sent.
+ */
+export function CreatorForm() {
+  const { form } = creators
+  const { errors, status, onSubmit, sending } = useForm(
+    null,
+    (data): Errors => {
+      const found: Errors = {}
+      if (!form.handles.some((handle) => data[handle.name]?.trim())) found[form.handles[0].name] = form.errors.handle
+      if (!data.code?.trim()) found.code = form.errors.code
+      if (!isEmail(data.email)) found.email = form.errors.email
+      return found
+    },
+    form.success,
+    (payload) => {
+      const lines = [
+        ...form.handles.map((handle) => `${handle.label}: ${payload[handle.name]?.trim() || '-'}`),
+        `${form.code}: ${payload.code.trim()}`,
+        `${form.email}: ${payload.email.trim()}`,
+      ]
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(lines.join('\n'))}`
+      return form.mailed
+    },
+  )
+  return (
+    <form className="creator-form" noValidate onSubmit={onSubmit}>
+      <h3 className="headline">{form.title}</h3>
+      <p className="caption">{form.hint}</p>
+      {form.handles.map((handle) => (
+        <Field key={handle.name} name={handle.name} label={handle.label} error={errors[handle.name]} optional>
+          {(props) => <input {...props} className="input" type="text" placeholder="@handle" autoComplete="off" autoCapitalize="none" />}
+        </Field>
+      ))}
+      <Field name="code" label={form.code} error={errors.code}>
+        {(props) => <input {...props} className="input" type="text" autoComplete="off" required />}
+      </Field>
+      <Field name="email" label={form.email} error={errors.email}>
+        {(props) => <input {...props} className="input" type="email" autoComplete="email" required />}
+      </Field>
+      <button className="button button--primary" type="submit" disabled={sending}>
+        {sending ? form.sending : form.submit}
+      </button>
       <FormFooter status={status} />
     </form>
   )

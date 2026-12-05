@@ -50,7 +50,7 @@ src/
 │   │                   Illustration, EmailLink,
 │   │                   PolicyPage
 │   ├── Layout.tsx      header, <main>, footer
-│   ├── forms.tsx       NewsletterForm (useForm hook, Field)
+│   ├── forms.tsx       NewsletterForm, CreatorForm (useForm hook, Field)
 │   └── Icon.tsx        line icons
 └── pages/              Home, Mission, Pledge, Creators, Careers, Rooms, Contact, Get, Join,
                         Privacy, Terms, Cookies, DeleteAccount, ChildSafety, NotFound
@@ -151,8 +151,12 @@ yarn lint && yarn build    # both must pass before reporting work done
   chosen. The draft marker was removed by the owner (2026-11-15); recipients are
   named only with their permission.
 - Creators: hero with Apply and two intro `AppCard`s (the program, Honaru), perks (a
-  portfolio, lifetime Purple+, earn alongside us, merch, featured on socials, and more), who we're looking for, a two-column FAQ,
-  closing; Apply mails hello@. No earnings figures or code mechanics.
+  portfolio, lifetime Purple+, earn alongside us, merch, featured on socials, and more), the terms
+  in the open (owner, 2026-12-05: 25% from the start, 35% from 26 paying members, 50% from
+  151; a worked example after store fees and tax; payouts; refunds; all as the app repo's
+  `docs/features/creators.md` has them, and changed only when the app changes), who we're looking for, a two-column FAQ (one question open at a time, under a chevron), and a closing with the three
+  steps and `CreatorForm` (handles, preferred code, email). The agreement is sent only after
+  approval: never host or link it here.
 - Careers: hero, who we hope to meet, how we work (with a button to `/mission`), open
   roles, closing. The traits we look for are the owner's (2026-10-25): empathetic, high
   agency, strong ownership.
@@ -179,6 +183,9 @@ yarn lint && yarn build    # both must pass before reporting work done
 - The waitlist form posts JSON to `VITE_NEWSLETTER_ENDPOINT`. Unset, dev fakes success
   and production shows "email us instead"; never report success for data that went
   nowhere.
+- The creator application posts nowhere (owner, 2026-12-05): submitting opens the
+  visitor's email app with the details filled in (to hello@), and the status says so,
+  never "received". No endpoint or form service for it.
 - `/contact` has no form (owner, 2026-10-25): support@, careers@ and hello@ for
   everything else, from `contact` in `content.ts`.
 - A honeypot field filters bots. Adding a form service adds a vendor: flag it, and add its

@@ -757,6 +757,29 @@ main > .screen:first-child > .screen__inner,
   border-block-start: 1px solid var(--line);
 }
 
+/* Rows of a label and its amount, the last one the answer. */
+.framed-list--rows li {
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+}
+
+.framed-list--rows li:last-child {
+  font-weight: 600;
+}
+
+/* Two buttons side by side, wrapping on a narrow phone. */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* A creator tier: the share is the headline. */
+.tier__share {
+  font-size: clamp(3rem, 2.4rem + 2.6vw, 4.5rem);
+  line-height: 1;
+}
+
 .faq {
   display: grid;
   gap: 32px;
@@ -768,19 +791,42 @@ main > .screen:first-child > .screen__inner,
   margin: 0;
 }
 
-.faq__list > div {
-  display: grid;
-  gap: 8px;
-  padding-block: 24px;
+/* One question open at a time: the items share a `name`, so the browser closes the rest. */
+.faq__list > details {
   border-block-start: 1px solid var(--line);
 }
 
-.faq__list > div:last-child {
+.faq__list > details:last-child {
   border-block-end: 1px solid var(--line);
 }
 
-.faq__list dd {
-  margin: 0;
+.faq__list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-block-size: 44px;
+  padding-block: 24px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq__list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__list summary .icon {
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.faq__list details[open] summary .icon {
+  rotate: 180deg;
+}
+
+.faq__list details > p {
+  padding-block-end: 24px;
 }
 
 @media (min-width: 768px) {
@@ -1243,6 +1289,20 @@ main > .screen:first-child > .screen__inner,
     grid-template-columns: 1fr auto;
     align-items: start;
   }
+}
+
+/* The creator application, framed like an app card. */
+.creator-form {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.creator-form .button {
+  justify-self: start;
 }
 
 .field {
