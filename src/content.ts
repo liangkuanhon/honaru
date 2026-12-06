@@ -257,7 +257,7 @@ export const creators = {
         { label: "The store keeps its cut (say 15%)", amount: "−US$1.50" },
         { label: "Sales tax, where it applies (say 9%)", amount: "−US$0.90" },
         { label: "What reaches Honaru", amount: "US$7.60" },
-        { label: "Your share at 25%", amount: "US$1.90" },
+        { label: "Your share at 50%", amount: "US$3.80" },
       ],
       note: "An illustration, not a price list. The store's cut and the tax change with the store and the country; we use the real ones for each payment.",
     },
