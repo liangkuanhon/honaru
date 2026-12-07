@@ -210,7 +210,7 @@ export const pledge = {
  * docs/features/creators.md): Archivist 30% (1-15 paying members), Keeper 45% (16-50),
  * Custodian 60% (51+) plus the Custodian pool, funded by a portion of Honaru's total
  * subscription proceeds and split equally among all Custodians;
- * share = price x (1 - tax - store commission) x percent; paid by hand once a month; a
+ * share = price x (1 - tax - store commission) x percent; paid by hand once the closed months' balance reaches US$100; a
  * refund takes its share back. Change them only when the app changes. The example's price
  * and rates are an illustration. The agreement is sent only after approval, never from here.
  */
@@ -250,7 +250,12 @@ export const creators = {
     tiers: [
       { label: "Archivist", share: "30%", text: "You collect the moments worth keeping, on purpose. Where everyone starts, up to 15 paying members on your code." },
       { label: "Keeper", share: "45%", text: "People trust you with their stories, and you hold them close. From 16 paying members on your code, up to 50." },
-      { label: "Custodian", share: "60% + pool", text: "Entrusted with protecting and growing what Honaru becomes. From 51, plus the Custodian pool: a portion of Honaru's total subscription proceeds, split equally among all Custodians." },
+      {
+        label: "Custodian",
+        share: "60%",
+        text: "Entrusted with protecting and growing what Honaru becomes. From 51 paying members on your code.",
+        pool: { mark: "+ the pool", title: "The Custodian pool", text: "A portion of Honaru's total subscription proceeds, split equally among all Custodians." },
+      },
     ],
     example: {
       title: "One purchase, followed through",
@@ -268,8 +273,8 @@ export const creators = {
       items: [
         { title: "After store fees and tax", text: "Your share is worked out on what reaches Honaru, never the sticker price." },
         { title: "Every payment counts", text: "First purchases and renewals alike, Purple and Purple+, for the year a member's code runs. Free trials earn nothing." },
-        { title: "Payouts", text: "Once a month, after the month has closed." },
-        { title: "Refunds", text: "If a member is refunded, the share for that payment comes back out of your month." },
+        { title: "Payouts", text: "Once a month has closed and your balance reaches US$100. Until then, it carries over to the next month." },
+        { title: "Refunds", text: "If a member is refunded, the share for that payment comes off your balance." },
       ],
     },
   },

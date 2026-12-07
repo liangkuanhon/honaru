@@ -780,6 +780,56 @@ main > .screen:first-child > .screen__inner,
   line-height: 1;
 }
 
+/* The Custodian: ink, a second frame inside in the accent, the mark, and the pool. */
+.tier--top {
+  padding: 8px;
+  border-color: var(--bg);
+}
+
+.tier__frame {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  block-size: 100%;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 18px;
+}
+
+.tier__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tier--top .overline {
+  color: var(--accent);
+}
+
+.tier--top .tier__share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.tier__pool {
+  font-size: 0.5em;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.tier__pool-text {
+  display: grid;
+  gap: 6px;
+  margin-block-start: auto;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--line);
+}
+
 .faq {
   display: grid;
   gap: 32px;

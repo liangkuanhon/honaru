@@ -52,14 +52,34 @@ export function Creators() {
         <p className="overline">{terms.label}</p>
         <h2 className="title">{terms.title}</h2>
         <p className="lead">{terms.lead}</p>
-        <CardGrid>
-          {terms.tiers.map((tier) => (
-            <article key={tier.label} className="app-card">
-              <p className="overline">{tier.label}</p>
-              <h3 className="tier__share">{tier.share}</h3>
-              <p>{tier.text}</p>
-            </article>
-          ))}
+        <CardGrid row>
+          {terms.tiers.map((tier) =>
+            'pool' in tier && tier.pool ? (
+              // The Custodian: an ink card with an inner frame, the mark and the pool.
+              <article key={tier.label} className="app-card tier--top" data-tone="ink">
+                <div className="tier__frame">
+                  <div className="tier__head">
+                    <p className="overline">{tier.label}</p>
+                    <Mark />
+                  </div>
+                  <h3 className="tier__share">
+                    {tier.share} <span className="tier__pool">{tier.pool.mark}</span>
+                  </h3>
+                  <p>{tier.text}</p>
+                  <div className="tier__pool-text">
+                    <p className="overline">{tier.pool.title}</p>
+                    <p>{tier.pool.text}</p>
+                  </div>
+                </div>
+              </article>
+            ) : (
+              <article key={tier.label} className="app-card">
+                <p className="overline">{tier.label}</p>
+                <h3 className="tier__share">{tier.share}</h3>
+                <p>{tier.text}</p>
+              </article>
+            ),
+          )}
         </CardGrid>
         <div className="split split--top">
           <div className="prose">

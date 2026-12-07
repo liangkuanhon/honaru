@@ -154,7 +154,7 @@ yarn lint && yarn build    # both must pass before reporting work done
   portfolio, lifetime Purple+, earn alongside us, merch, featured on socials, and more), the terms
   in the open (owner, 2026-12-07: Archivist 30% for 1-15 paying members, Keeper 45% for 16-50,
   Custodian 60% from 51 plus the Custodian pool, funded by a portion of Honaru's total subscription
-  proceeds and split equally among all Custodians (no pool percentage named); a worked example after store fees and tax; payouts; refunds; all as the app repo's
+  proceeds and split equally among all Custodians (no pool percentage named); a worked example after store fees and tax; payouts (owner, 2026-12-07: paid once the balance of closed months reaches US$100, carried over until then); refunds (off the balance); all as the app repo's
   `docs/features/creators.md` has them, and changed only when the app changes), who we're looking for, a two-column FAQ (one question open at a time, under a chevron), and a closing with the three
   steps and `CreatorForm` (handles, preferred code, email). The agreement is sent only after
   approval: never host or link it here.
