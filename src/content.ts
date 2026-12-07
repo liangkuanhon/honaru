@@ -207,7 +207,9 @@ export const pledge = {
 /**
  * Creators: what the program and Honaru are, why join, the terms in the open, who we're
  * after, and the application. The terms say what the app does (app repo,
- * docs/features/creators.md): 25% from the start, 35% from 26 paying members, 50% from 151;
+ * docs/features/creators.md): Archivist 30% (1-15 paying members), Keeper 45% (16-50),
+ * Custodian 60% (51+) plus the Custodian pool, funded by a portion of Honaru's total
+ * subscription proceeds and split equally among all Custodians;
  * share = price x (1 - tax - store commission) x percent; paid by hand once a month; a
  * refund takes its share back. Change them only when the app changes. The example's price
  * and rates are an illustration. The agreement is sent only after approval, never from here.
@@ -246,9 +248,9 @@ export const creators = {
     title: "What you earn, in the open.",
     lead: "These are the numbers every creator gets.",
     tiers: [
-      { label: "Tier 01", share: "25%", text: "Where everyone starts. Your share of every purchase made with your code." },
-      { label: "Tier 02", share: "35%", text: "From 26 paying members on your code." },
-      { label: "Tier 03", share: "50%", text: "From 151. Half of what reaches us is yours." },
+      { label: "Archivist", share: "30%", text: "You collect the moments worth keeping, on purpose. Where everyone starts, up to 15 paying members on your code." },
+      { label: "Keeper", share: "45%", text: "People trust you with their stories, and you hold them close. From 16 paying members on your code, up to 50." },
+      { label: "Custodian", share: "60% + pool", text: "Entrusted with protecting and growing what Honaru becomes. From 51, plus the Custodian pool: a portion of Honaru's total subscription proceeds, split equally among all Custodians." },
     ],
     example: {
       title: "One purchase, followed through",
@@ -257,7 +259,7 @@ export const creators = {
         { label: "The store keeps its cut (say 15%)", amount: "−US$1.50" },
         { label: "Sales tax, where it applies (say 9%)", amount: "−US$0.90" },
         { label: "What reaches Honaru", amount: "US$7.60" },
-        { label: "Your share at 50%", amount: "US$3.80" },
+        { label: "Your share at 60%", amount: "US$4.56" },
       ],
       note: "An illustration, not a price list. The store's cut and the tax change with the store and the country; we use the real ones for each payment.",
     },
