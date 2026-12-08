@@ -14,7 +14,7 @@ const startNav: NavItem[] = [
 ]
 
 const endNav: NavItem[] = [
-  { label: 'Download', to: '/get', popup: <DownloadQr /> },
+  { label: 'Download', to: '/download', popup: <DownloadQr /> },
   { label: 'Careers', to: '/careers' },
 ]
 
@@ -66,11 +66,11 @@ function NavList({ items, className, labelledBy }: { items: NavItem[]; className
   )
 }
 
-/** QR code to honaru.com/get, which sends each phone to its own store (pages/Get.tsx). Drawn on ground, so it scans on ink too. */
+/** QR code to honaru.com/download, which sends each phone to its own store (pages/Download.tsx). Drawn on ground, so it scans on ink too. */
 function DownloadQr() {
   return (
     <>
-      <img className="qr" src="/images/download-qr.svg" alt="QR code for honaru.com/get" width="168" height="168" />
+      <img className="qr" src="/images/download-qr.svg" alt="QR code for honaru.com/download" width="168" height="168" />
       <p className="caption">Scan to download</p>
     </>
   )

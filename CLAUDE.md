@@ -16,7 +16,7 @@ Owner direction (2026-10-17), which overrides DESIGN.md where they differ:
   teaser. Features belong in the app; detail lives on its own
   page, never in more home sections.
 - Header: Mission, Pledge and Creators on the left, brand centred, Download and Careers on the
-  right (Download links to `/get` and shows a QR hover card). Footer (ink): brand, X / Instagram /
+  right (Download links to `/download` and shows a QR hover card). Footer (ink): brand, X / Instagram /
   TikTok / YouTube icons and copyright on the left; Index and Legal links on the right.
 - **Brand Kit v6 (2026-11-07; the kit and its logo files live in the app repo).** Ground
   #FAF8F5 background, ink #17151C text, Honaru Purple #4A3A8C for buttons, links and focus
@@ -52,7 +52,7 @@ src/
 │   ├── Layout.tsx      header, <main>, footer
 │   ├── forms.tsx       NewsletterForm, CreatorForm (useForm hook, Field)
 │   └── Icon.tsx        line icons
-└── pages/              Home, Mission, Pledge, Creators, Careers, Rooms, Contact, Get, Join,
+└── pages/              Home, Mission, Pledge, Creators, Careers, Rooms, Contact, Download, Join,
                         Privacy, Terms, Cookies, DeleteAccount, ChildSafety, NotFound
 ```
 
@@ -161,10 +161,10 @@ yarn lint && yarn build    # both must pass before reporting work done
 - Careers: hero, who we hope to meet, how we work (with a button to `/mission`), open
   roles, closing. The traits we look for are the owner's (2026-10-25): empathetic, high
   agency, strong ownership.
-- The header's Download links to `/get` and shows a "Scan to download" QR card on hover or
+- The header's Download links to `/download` and shows a "Scan to download" QR card on hover or
   focus (pointer devices only). The QR (`public/images/download-qr.svg`: every module and corner drawn as an arch like
   the mark's, the Honaru mark in the middle, level H so it reads through it; owner, 2026-12-02)
-  encodes `https://honaru.com/get`; `/get` sends iPhones and iPads to the App Store and
+  encodes `https://honaru.com/download`; `/download` sends iPhones and iPads to the App Store and
   everything else to Google Play (owner, 2026-12-02), and tells iPhones "coming soon" while
   the App Store URL is `null`. Regenerate the QR only if that link changes.
 - Never invent achievements, numbers, quotes, partners, platforms, dates or legal text.

@@ -380,8 +380,8 @@ export const creatorLink = {
   noApp: (code: string) => `No Honaru yet? Get the app, then tap this link again, or enter ${code} in Settings under Creator code.`,
 }
 
-/** /get: where the Download QR code lands. iPhones wait here until the App Store listing exists. */
-export const get = {
+/** /download: where the Download QR code lands. iPhones wait here until the App Store listing exists. */
+export const download = {
   title: "Taking you to the store.",
   lead: "If nothing happens, pick your store below.",
   soonTitle: "Coming soon to the App Store.",

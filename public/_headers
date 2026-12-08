@@ -18,7 +18,7 @@
   X-Robots-Tag: noindex
 
 # A redirect to the stores, not a page worth indexing.
-/get
+/download
   X-Robots-Tag: noindex
 
 # Vite fingerprints these file names, so they can be cached forever.
