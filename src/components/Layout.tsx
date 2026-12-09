@@ -4,8 +4,8 @@ import { usePathname, type Path } from '../router'
 import { Icon } from './Icon'
 import { Brand, Link } from './ui'
 
-/** A link to a route; with a `popup`, hovering or focusing the link also shows that panel. */
-type NavItem = { label: string; to: Path; popup?: ReactNode }
+/** A link to a route; with a `popup`, hovering or focusing the link also shows that panel; `pill` fills it in the accent. */
+type NavItem = { label: string; to: Path; popup?: ReactNode; pill?: boolean }
 
 const startNav: NavItem[] = [
   { label: 'Mission', to: '/mission' },
@@ -14,7 +14,7 @@ const startNav: NavItem[] = [
 ]
 
 const endNav: NavItem[] = [
-  { label: 'Download', to: '/download', popup: <DownloadQr /> },
+  { label: 'Download', to: '/download', popup: <DownloadQr />, pill: true },
   { label: 'Careers', to: '/careers' },
 ]
 
@@ -57,7 +57,7 @@ function NavList({ items, className, labelledBy }: { items: NavItem[]; className
   return (
     <ul className={className} aria-labelledby={labelledBy}>
       {items.map((item) => (
-        <li key={item.label} className={item.popup ? 'nav-popup' : undefined}>
+        <li key={item.label} className={[item.popup && 'nav-popup', item.pill && 'nav-pill'].filter(Boolean).join(' ') || undefined}>
           <Link to={item.to}>{item.label}</Link>
           {item.popup && <div className="nav-popup__panel">{item.popup}</div>}
         </li>

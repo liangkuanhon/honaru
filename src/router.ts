@@ -36,3 +36,15 @@ export function navigate(to: Path) {
   window.dispatchEvent(new Event(NAVIGATE))
   window.scrollTo(0, 0)
 }
+
+/**
+ * Glides to a section on the page and moves focus there, without a `#` in the address
+ * (owner, 2026-12-09). Reduced motion jumps instead. The section needs `tabIndex={-1}`.
+ */
+export function scrollToSection(id: string) {
+  const section = document.getElementById(id)
+  if (!section) return
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  section.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
+  section.focus({ preventScroll: true })
+}

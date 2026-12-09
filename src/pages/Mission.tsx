@@ -1,64 +1,74 @@
-import { Icon } from '../components/Icon'
-import { AppCard, ButtonLink, CardGrid, Illustration, Screen } from '../components/ui'
+import { ArchPanel, Beats, BubblesArt, PageHero, Postcard, TabsArt } from '../components/Postcards'
+import { ButtonLink } from '../components/ui'
 import { mission } from '../content'
 
-/** A manifesto: the mission, why we exist, numbered promises, how we decide, then the person behind it. */
+/** The mission (owner-approved Postcards design, 2026-12-09): why we exist, two promises, how we decide. */
 export function Mission() {
   return (
     <>
-      <Screen>
-        <p className="overline">{mission.label}</p>
-        <h1 className="hero__tagline">{mission.title}</h1>
-        <p className="lead">{mission.lead}</p>
-      </Screen>
+      <PageHero label={mission.label} title={mission.title} accent={mission.accent} lead={mission.lead}>
+        <TabsArt />
+      </PageHero>
 
-      <Screen tone="ink">
-        <p className="statement">{mission.story.lines}</p>
-      </Screen>
+      <section className="container story-lines" aria-labelledby="reason-title">
+        <p className="lead">{mission.story.lines}</p>
+        <h2 id="reason-title" className="quote-line">
+          {mission.reason.quote}
+        </h2>
+        <p>{mission.reason.lines}</p>
+      </section>
 
-      <Screen>
-        <h2 className="title">{mission.reason.quote}</h2>
-        <p className="lead">{mission.reason.lines}</p>
-      </Screen>
-
-      <Screen tone="ink">
-        <div className="split">
-          <div className="prose">
-            <h2 className="title">{mission.why.title}</h2>
+      <section className="paper-band" data-tone="paper" aria-labelledby="why-title">
+        <div className="container side-by-side">
+          <div className="side-by-side__words">
+            <p className="serif-label">{mission.why.title}</p>
+            <h2 id="why-title" className="display-2">
+              {mission.why.heading.title} <em>{mission.why.heading.accent}</em>
+            </h2>
             {mission.why.lines.map((line) => (
-              <p key={line}>{line}</p>
+              <p key={line} className="serif-text">
+                {line}
+              </p>
             ))}
           </div>
-          <Illustration {...mission.why.image} ratio="3:2" />
+          <Postcard className="side-by-side__art">
+            <BubblesArt />
+          </Postcard>
         </div>
-      </Screen>
+      </section>
 
-      <Screen>
-        <h2 className="title">{mission.promises.title}</h2>
-        <CardGrid>
+      <section className="container band" aria-labelledby="promises-title">
+        <header className="intro">
+          <h2 id="promises-title" className="display-2">
+            <Beats text={mission.promises.title} accent={mission.promises.accent} />
+          </h2>
+        </header>
+        <ol className="notes notes--two">
           {mission.promises.items.map((promise, index) => (
-            <AppCard key={promise.title} glyph={<Icon name={promise.icon} />} label={String(index + 1).padStart(2, '0')} title={promise.title}>
-              {promise.text}
-            </AppCard>
+            <li key={promise.title} className="note">
+              <span className="postcard__tape" aria-hidden="true" />
+              <span className="note__numeral" aria-hidden="true">
+                {index + 1}
+              </span>
+              <h3 className="note__title">{promise.title}</h3>
+              <p>{promise.text}</p>
+            </li>
           ))}
-        </CardGrid>
-      </Screen>
+        </ol>
+      </section>
 
-      <Screen tone="ink">
-        <figure className="quote-card">
-          <figcaption className="overline">{mission.decide.label}</figcaption>
-          <blockquote className="pull-quote">{mission.decide.quote}</blockquote>
-        </figure>
-      </Screen>
+      <ArchPanel label={mission.decide.label} labelledBy="decide-title">
+        <h2 id="decide-title" className="display-2">
+          <Beats text={mission.decide.quote} accent={mission.decide.accent} />
+        </h2>
+      </ArchPanel>
 
-      <Screen>
-        <div className="closing">
-          <h2 className="title">{mission.person.title}</h2>
-          <ButtonLink to="/pledge" variant="secondary">
-            {mission.person.link}
-          </ButtonLink>
-        </div>
-      </Screen>
+      <section className="container ask" aria-labelledby="person-title">
+        <h2 id="person-title" className="display-2">
+          <Beats text={mission.person.title} accent={mission.person.accent} />
+        </h2>
+        <ButtonLink to="/pledge">{mission.person.link}</ButtonLink>
+      </section>
     </>
   )
 }

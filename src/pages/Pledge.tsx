@@ -1,48 +1,44 @@
-import { Icon } from '../components/Icon'
-import { AppCard, ButtonLink, Mark, Screen } from '../components/ui'
+import { ArchPanel, Beats, PageHero, Postcard, TicketArt } from '../components/Postcards'
+import { ButtonLink } from '../components/ui'
 import { pledge } from '../content'
 
-/** Giving back, as a letter: one centred column, why it matters, what we promise. */
+/** Giving back (owner-approved Postcards design, 2026-12-09): a ticket home, a letter, the promise. */
 export function Pledge() {
   return (
     <>
-      <Screen>
-        <div className="closing">
-          <Mark className="closing__mark" />
-          <p className="overline">{pledge.label}</p>
-          <h1 className="hero__tagline">{pledge.title}</h1>
-          <p className="lead">{pledge.lead}</p>
-        </div>
-      </Screen>
+      <PageHero label={pledge.label} title={pledge.title} accent={pledge.accent} lead={pledge.lead}>
+        <TicketArt />
+      </PageHero>
 
-      <Screen tone="ink">
-        <article className="letter">
-          <h2 className="overline">{pledge.why.title}</h2>
-          <p className="letter__text">{pledge.why.text}</p>
-        </article>
-      </Screen>
+      <section className="container band" aria-labelledby="why-title">
+        <Postcard className="letter-card">
+          <h2 id="why-title" className="serif-label">
+            {pledge.why.title}
+          </h2>
+          <p className="serif-text serif-text--large">{pledge.why.text}</p>
+        </Postcard>
+      </section>
 
-      <Screen>
-        <p className="statement statement--centred">{pledge.horizon.text}</p>
-      </Screen>
+      <section className="container band">
+        <p className="statement-line">
+          <Beats text={pledge.horizon.text} accent={pledge.horizon.accent} />
+        </p>
+      </section>
 
-      <Screen tone="ink">
-        <div className="closing">
-          <AppCard glyph={<Icon name="heart" />} title={pledge.promise.title}>
-            {pledge.promise.text}
-          </AppCard>
-        </div>
-      </Screen>
+      <ArchPanel label={pledge.promise.title} labelledBy="promise-title">
+        <h2 id="promise-title" className="display-2">
+          {pledge.promise.heading.title} <em>{pledge.promise.heading.accent}</em>
+        </h2>
+        <p className="lead">{pledge.promise.text}</p>
+      </ArchPanel>
 
-      <Screen>
-        <div className="closing">
-          <h2 className="title">{pledge.closing.title}</h2>
-          <p className="lead">{pledge.closing.lead}</p>
-          <ButtonLink to="/contact" variant="secondary">
-            Get in touch
-          </ButtonLink>
-        </div>
-      </Screen>
+      <section className="container ask" aria-labelledby="closing-title">
+        <h2 id="closing-title" className="display-2">
+          <Beats text={pledge.closing.title} accent={pledge.closing.accent} />
+        </h2>
+        <p className="lead">{pledge.closing.lead}</p>
+        <ButtonLink to="/contact">Get in touch</ButtonLink>
+      </section>
     </>
   )
 }

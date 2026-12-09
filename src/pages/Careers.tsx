@@ -1,64 +1,94 @@
-import { AppCard, ButtonLink, CardGrid, EmailButton, EmailLink, Numeral, Screen } from '../components/ui'
-import { careers } from '../content'
+import { ArchPanel, Beats, PageHero, Postcard } from '../components/Postcards'
+import { ButtonLink, EmailButton, EmailLink, Mark } from '../components/ui'
+import { careers, type RoomId } from '../content'
 
-/** Who we hope to meet, how we work, open roles, and how to get in touch. */
+const noteRooms: RoomId[] = ['couple', 'family', 'friends']
+
+/** Careers (owner-approved Postcards design, 2026-12-09): who we hope to meet, how we work, open roles. */
 export function Careers() {
   return (
     <>
-      <Screen>
-        <p className="overline">{careers.label}</p>
-        <h1 className="hero__tagline">{careers.title}</h1>
-        <p className="lead">{careers.lead}</p>
+      <PageHero label={careers.label} title={careers.title} accent={careers.accent} lead={careers.lead}>
         <EmailButton email={careers.email}>Say hello</EmailButton>
-      </Screen>
+      </PageHero>
 
-      <Screen tone="ink">
-        <h2 className="title">{careers.people.title}</h2>
-        <CardGrid row>
+      <section className="container band" aria-labelledby="people-title">
+        <header className="intro">
+          <p className="serif-label">{careers.people.title}</p>
+          <h2 id="people-title" className="display-2">
+            {careers.people.heading.title} <em>{careers.people.heading.accent}</em>
+          </h2>
+        </header>
+        <ul className="notes">
           {careers.people.items.map((item, index) => (
-            <AppCard key={item.title} glyph={<Numeral index={index} />} title={item.title}>
-              {item.text}
-            </AppCard>
+            <li key={item.title} className="note note--tinted" data-room={noteRooms[index % noteRooms.length]}>
+              <span className="postcard__tape" aria-hidden="true" />
+              <h3 className="note__title">{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
           ))}
-        </CardGrid>
-      </Screen>
+        </ul>
+      </section>
 
-      <Screen>
-        <div className="split split--top">
-          <div className="prose">
-            <h2 className="title">{careers.work.title}</h2>
-            <ButtonLink to="/mission" variant="secondary">
-              Read our mission
-            </ButtonLink>
+      <section className="container band" aria-labelledby="work-title">
+        <Postcard className="postcard-back">
+          <div className="postcard-back__message">
+            <p className="serif-label">{careers.work.title}</p>
+            <h2 id="work-title" className="display-3">
+              {careers.work.heading}
+            </h2>
+            <dl className="every__list every__list--serif">
+              {careers.work.items.map((item) => (
+                <div key={item.title}>
+                  <dt>{item.title}</dt>
+                  <dd>{item.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <div>
+              <ButtonLink to="/mission" variant="secondary">
+                Read our mission
+              </ButtonLink>
+            </div>
           </div>
-          <ul className="framed-list">
-            {careers.work.items.map((item) => (
-              <li key={item.title}>
-                <h3 className="headline">{item.title}</h3>
-                <p>{item.text}</p>
+          <div className="postcard-back__address">
+            <span className="postcard-back__stamp postcard-back__stamp--mark" aria-hidden="true">
+              <span data-tone="night">
+                <Mark />
+              </span>
+            </span>
+            <ul>
+              {careers.work.address.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+              <li>
+                <EmailLink email={careers.email} />
               </li>
-            ))}
-          </ul>
-        </div>
-      </Screen>
+            </ul>
+          </div>
+        </Postcard>
+      </section>
 
-      <Screen tone="ink">
-        <article className="quote-card">
-          <h2 className="title">{careers.roles.title}</h2>
-          <p className="lead">{careers.roles.text}</p>
-        </article>
-      </Screen>
-
-      <Screen>
-        <div className="closing">
-          <h2 className="title">{careers.closing.title}</h2>
-          <p className="lead">{careers.closing.lead}</p>
-          <EmailButton email={careers.email}>Say hello</EmailButton>
-          <p>
-            <EmailLink email={careers.email} />
-          </p>
+      <section className="container band" aria-labelledby="roles-title">
+        <div className="open-role">
+          <p className="serif-label">{careers.roles.title}</p>
+          <h2 id="roles-title" className="display-3">
+            {careers.roles.heading.title} <em>{careers.roles.heading.accent}</em>
+          </h2>
+          <p>{careers.roles.text}</p>
         </div>
-      </Screen>
+      </section>
+
+      <ArchPanel labelledBy="careers-ask">
+        <h2 id="careers-ask" className="display-2">
+          <Beats text={careers.closing.title} accent={careers.closing.accent} />
+        </h2>
+        <p className="lead">{careers.closing.lead}</p>
+        <EmailButton email={careers.email}>Say hello</EmailButton>
+        <p>
+          <EmailLink email={careers.email} />
+        </p>
+      </ArchPanel>
     </>
   )
 }

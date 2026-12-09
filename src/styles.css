@@ -1,4 +1,4 @@
-/* Brand Kit v6: ground and ink, Honaru Purple, one colour per Room (DESIGN.md). No dark theme. */
+/* Brand Kit v6: ground and ink, Night as the accent, one colour per Room (DESIGN.md). No dark theme. */
 
 /* Self-hosted (SIL OFL, /fonts/*-OFL.txt) so every device renders the same faces.
    font-display: block waits for them instead of flashing a system font. */
@@ -6,6 +6,15 @@
   font-family: 'Newsreader';
   src: url('/fonts/newsreader-latin-opsz-wght.woff2') format('woff2');
   font-weight: 200 800; /* plus an optical-size axis the browser sets from font-size */
+  font-display: block;
+}
+
+/* The italic beat of the display headings ("not tabs."). */
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin-italic-opsz-wght.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: italic;
   font-display: block;
 }
 
@@ -22,11 +31,12 @@
   /* Palette. The only hex values in the codebase, apart from theme-color. */
   --ground: #faf8f5;
   --ink: #17151c; /* 17:1 with ground either way */
-  /* Honaru Purple: 8.7:1 with ground, but only 2.0:1 on ink, where Purple Light (6.9:1) takes over. */
+  /* Honaru Purple: the logo's left arch only since the owner made Night the accent (2026-12-09). */
   --purple: #4a3a8c;
   --purple-light: #a794e8;
   --purple-glow: #c3b5f1; /* the logo's right arch and text selection on ground (ink on it 9.7:1); never text */
-  --purple-night: #2f2560; /* the logo's overlap on ground only (12.7:1); never interface */
+  --purple-night: #2f2560; /* the accent on ground (12.7:1) and the logo's overlap; Purple Light (6.9:1 on ink) on ink */
+  --paper: #ffffff; /* postcards, stamps and the paper screens (owner-approved design, 2026-12-09) */
   /* Room colours. The accent is a fill or frame only, never text; text is 7.5:1+ on its tint. */
   --rose: #f0a7b8;
   --rose-tint: #fae3e7;
@@ -49,7 +59,7 @@
   /* Roles. A [data-tone='ink'] section swaps them, so components adapt by themselves. */
   --bg: var(--ground);
   --fg: var(--ink);
-  --accent: var(--purple); /* buttons, links, focus */
+  --accent: var(--purple-night); /* buttons, links, focus */
   --on-accent: var(--ground);
   --selection: var(--purple-glow); /* ink on it is 10.6:1 */
   --line: color-mix(in srgb, var(--fg) 12%, transparent); /* dividers only, never a field's edge */
@@ -78,6 +88,39 @@
   --on-accent: var(--ink);
   --selection: var(--purple); /* ground on it is 8.7:1 */
   --line: color-mix(in srgb, var(--fg) 12%, transparent); /* re-derived, or it stays the ink line */
+  --mark-left: var(--ground);
+  --mark-right: var(--purple-light);
+  --mark-overlap: var(--purple);
+
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Paper: white, with the ground roles (also inside a Night panel). Ink on it is 18:1, Night 13.5:1. */
+[data-tone='paper'] {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --accent: var(--purple-night);
+  --on-accent: var(--ground);
+  --selection: var(--purple-glow);
+  --line: color-mix(in srgb, var(--fg) 12%, transparent);
+  --mark-left: var(--purple);
+  --mark-right: var(--purple-glow);
+  --mark-overlap: var(--purple-night);
+
+  color: var(--fg);
+
+  background: var(--bg);
+}
+
+/* Night: a deep panel (the promise). Ground on it is 12.7:1, Purple Glow 7.2:1. */
+[data-tone='night'] {
+  --bg: var(--purple-night);
+  --fg: var(--ground);
+  --accent: var(--purple-glow);
+  --on-accent: var(--purple-night);
+  --selection: var(--purple);
+  --line: color-mix(in srgb, var(--fg) 20%, transparent);
   --mark-left: var(--ground);
   --mark-right: var(--purple-light);
   --mark-overlap: var(--purple);
@@ -505,13 +548,19 @@ main:has(> [data-tone='ink']:last-child) + .site-footer {
 
 .page__header {
   display: grid;
-  margin-block-end: 48px;
+  justify-items: start;
+  gap: 22px;
+  padding-block: 96px 64px;
 }
 
-.section {
-  display: grid;
-  gap: 24px;
-  margin-block-start: 80px;
+.page__header .lead {
+  max-inline-size: 34em;
+}
+
+.page__status {
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: var(--accent);
 }
 
 .prose {
@@ -527,27 +576,6 @@ main:has(> [data-tone='ink']:last-child) + .site-footer {
 
 .prose p a {
   text-decoration: underline;
-}
-
-/* A section reached from a contents list lands below the sticky header. */
-.section[id] {
-  scroll-margin-block-start: calc(var(--header-height) + 24px);
-}
-
-/* Many sections in a row, so a smaller title: twice the body size. */
-.section[id] > .title {
-  font-size: 2.125rem;
-}
-
-.contents {
-  display: grid;
-  gap: 4px;
-  list-style: decimal inside;
-}
-
-.contents a {
-  display: inline-block;
-  padding-block: 10px; /* 44px touch target */
 }
 
 /* Terms and what they mean, as in a privacy policy: a rule between each. */
@@ -578,22 +606,16 @@ main:has(> [data-tone='ink']:last-child) + .site-footer {
  * The first screen of every page fills the window beneath the header, and its words start
  * in the same place on every page: the content column's left edge, --hero-top down.
  */
-.hero,
-main > .screen:first-child,
-.page__header {
+.hero {
   min-block-size: calc(100svh - var(--header-height));
 }
 
-.hero,
-main > .screen:first-child,
-.page__header {
+.hero {
   align-content: start;
   padding-block: var(--hero-top) 48px;
 }
 
-.hero,
-main > .screen:first-child > .screen__inner,
-.page__header {
+.hero {
   gap: 24px;
 }
 
@@ -602,15 +624,6 @@ main > .screen:first-child > .screen__inner,
 .hero {
   display: grid;
   justify-items: start;
-}
-
-/* Home's hero is the one exception: centred both ways, by the owner's choice. The
-   extra header's height at the bottom centres it on the window, not the space below. */
-.hero.hero--centred {
-  justify-items: center;
-  align-content: center;
-  padding-block: 48px calc(48px + var(--header-height));
-  text-align: center;
 }
 
 .hero__arch {
@@ -630,491 +643,15 @@ main > .screen:first-child > .screen__inner,
   animation: fade-in 500ms ease-out both;
 }
 
-.hero__tagline .hero__accent {
-  color: var(--accent);
-  animation-delay: 700ms;
-}
-
 @keyframes fade-in {
   from {
     opacity: 0;
   }
 }
 
-.screen {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  gap: 32px;
-  min-block-size: 80svh;
-  padding-block: 96px;
-}
-
-.screen__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: start;
-  gap: 32px;
-}
-
-.screen__inner > .card-grid,
-.screen__inner > .split {
-  justify-self: stretch;
-}
-
 /* Text on a screen runs up to 1080px; inner pages keep the narrower --text measure. */
-:is(.screen__inner, .hero) :is(.title, .lead, .prose, .statement, .pull-quote) {
+:is(.hero) :is(.title, .lead, .prose, .statement, .pull-quote) {
   max-inline-size: 1080px;
-}
-
-/* Words beside an image from tablet width; stacked, words first, on phones. */
-.split {
-  display: grid;
-  gap: 32px;
-  align-items: center;
-}
-
-@media (min-width: 768px) {
-  .split {
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-  }
-}
-
-/* Cards in the app's look (every page but Legal), framed lists, the FAQ and page touches. */
-.app-card {
-  display: grid;
-  gap: 12px;
-  align-content: start;
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-}
-
-.app-card__glyph {
-  display: flex;
-  align-items: center;
-  justify-content: start;
-  margin-block-end: 8px;
-}
-
-/* A lone glyph sits in a 56px square, as on the app's tool cards. */
-.app-card__glyph > :is(.icon, .mark) {
-  box-sizing: content-box;
-  inline-size: 28px;
-  block-size: 28px;
-  padding: 13px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-}
-
-.app-card__glyph > .icon {
-  stroke: var(--accent);
-}
-
-.room-squares {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.room-squares li {
-  display: grid;
-  place-items: center;
-  inline-size: 56px;
-  block-size: 56px;
-  border-radius: 16px;
-  background: var(--room-tint);
-}
-
-.room-squares .icon {
-  stroke: var(--room-accent-text);
-}
-
-.split--top {
-  align-items: start;
-}
-
-.framed-list {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-}
-
-.framed-list li {
-  display: grid;
-  gap: 4px;
-  padding: 20px 24px;
-}
-
-.framed-list li + li {
-  border-block-start: 1px solid var(--line);
-}
-
-/* Rows of a label and its amount, the last one the answer. */
-.framed-list--rows li {
-  grid-template-columns: 1fr auto;
-  gap: 16px;
-}
-
-.framed-list--rows li:last-child {
-  font-weight: 600;
-}
-
-/* Two buttons side by side, wrapping on a narrow phone. */
-.button-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-/* A creator tier: the share is the headline. */
-.tier__share {
-  font-size: clamp(3rem, 2.4rem + 2.6vw, 4.5rem);
-  line-height: 1;
-}
-
-/* The Custodian: ink, a second frame inside in the accent, the mark, and the pool. */
-.tier--top {
-  padding: 8px;
-  border-color: var(--bg);
-}
-
-.tier__frame {
-  display: grid;
-  gap: 12px;
-  align-content: start;
-  block-size: 100%;
-  padding: 16px;
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  border-radius: 18px;
-}
-
-.tier__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.tier--top .overline {
-  color: var(--accent);
-}
-
-.tier--top .tier__share {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-}
-
-.tier__pool {
-  font-size: 0.5em;
-  font-style: italic;
-  font-weight: 400;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.tier__pool-text {
-  display: grid;
-  gap: 6px;
-  margin-block-start: auto;
-  padding-block-start: 16px;
-  border-block-start: 1px solid var(--line);
-}
-
-.faq {
-  display: grid;
-  gap: 32px;
-  justify-self: stretch;
-}
-
-.faq__list {
-  display: grid;
-  margin: 0;
-}
-
-/* One question open at a time: the items share a `name`, so the browser closes the rest. */
-.faq__list > details {
-  border-block-start: 1px solid var(--line);
-}
-
-.faq__list > details:last-child {
-  border-block-end: 1px solid var(--line);
-}
-
-.faq__list summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-block-size: 44px;
-  padding-block: 24px;
-  list-style: none;
-  cursor: pointer;
-}
-
-.faq__list summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq__list summary .icon {
-  flex: none;
-  inline-size: 24px;
-  block-size: 24px;
-}
-
-.faq__list details[open] summary .icon {
-  rotate: 180deg;
-}
-
-.faq__list details > p {
-  padding-block-end: 24px;
-}
-
-@media (min-width: 768px) {
-  .faq {
-    grid-template-columns: 1fr 2fr;
-    gap: 48px;
-  }
-}
-
-.closing {
-  display: grid;
-  justify-items: center;
-  justify-self: stretch;
-  gap: 24px;
-  text-align: center;
-}
-
-.closing__mark {
-  block-size: clamp(56px, 8vw, 88px);
-}
-
-.closing .lead,
-.closing .app-card {
-  max-inline-size: var(--text);
-}
-
-.closing .app-card {
-  justify-items: center;
-}
-
-.app-card__action {
-  margin-block-start: 4px;
-}
-
-/* A number in the glyph square, in the heading face. */
-.numeral {
-  display: grid;
-  place-items: center;
-  inline-size: 56px;
-  block-size: 56px;
-  box-sizing: border-box;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  color: var(--accent);
-  font-family: var(--font-heading);
-  font-size: 1.375rem;
-}
-
-/* Home: the six apps as a row of tabs above the problem. */
-.tab-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tab-chips li {
-  padding: 8px 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 0.875rem;
-}
-
-/* Mission and Careers: one statement in a big frame. */
-.quote-card {
-  display: grid;
-  gap: 24px;
-  justify-self: stretch;
-  margin: 0;
-  padding: clamp(24px, 6vw, 64px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-}
-
-/* Pledge: the why, as a letter in a narrow frame. */
-.letter {
-  display: grid;
-  gap: 24px;
-  justify-self: center;
-  max-inline-size: 720px;
-  padding: clamp(24px, 6vw, 56px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-}
-
-.letter__text {
-  font-family: var(--font-heading);
-  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
-  line-height: 1.5;
-}
-
-/* Rooms: each Room as one tinted card (data-tone="room" sets its tokens), led by a moment. */
-.room-card {
-  display: grid;
-  gap: 32px;
-  justify-self: stretch;
-  padding: clamp(24px, 6vw, 72px);
-  border-radius: var(--radius-card);
-}
-
-.room-card__head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.room-card__icon {
-  display: grid;
-  place-items: center;
-  inline-size: 56px;
-  block-size: 56px;
-  border: 1px solid var(--room-accent);
-  border-radius: 16px;
-}
-
-.room-card__icon .icon {
-  stroke: var(--room-accent-text);
-}
-
-.room-card__moment {
-  max-inline-size: 900px;
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.room-card__mood {
-  margin-block-start: 12px;
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.room-card__body {
-  display: grid;
-  gap: 24px;
-  padding-block-start: 32px;
-  border-block-start: 1px solid var(--line);
-}
-
-@media (min-width: 768px) {
-  .room-card__body {
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-  }
-}
-
-.statement--centred {
-  justify-self: center;
-  text-align: center;
-}
-
-.pull-quote {
-  max-inline-size: 900px;
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-/* Founder's note: photo beside the words. */
-.story {
-  display: grid;
-  gap: 32px;
-  align-items: start;
-  inline-size: min(100%, 880px);
-}
-
-.story .illustration {
-  inline-size: min(100%, 200px);
-}
-
-@media (min-width: 768px) {
-  .story {
-    grid-template-columns: 200px 1fr;
-  }
-}
-
-.signature {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-}
-
-.statement {
-  max-inline-size: 720px;
-  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
-  font-weight: 300;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-.review blockquote {
-  margin: 0;
-  font-size: 1.125rem;
-}
-
-/* Rooms carousel: COPIES sets of slides (Home.tsx) move left by one set, forever. */
-/* Full viewport width: it sits outside .container, in the screen's bleed slot. */
-.carousel {
-  overflow: hidden;
-}
-
-.carousel__track {
-  display: flex;
-  inline-size: max-content;
-  animation: carousel 60s linear infinite; /* 15s a slide */
-  will-change: transform; /* keep the moving strip pre-drawn on its own layer */
-}
-
-@keyframes carousel {
-  to {
-    transform: translateX(calc(-100% / 3)); /* one set of the four Rooms: -100% / COPIES */
-  }
-}
-
-/* A quarter of the viewport each (never under 280px). Padding, not gap, so each set is
-   exactly 1 / COPIES of the track. */
-.room-slide {
-  display: grid;
-  flex-shrink: 0;
-  gap: 8px;
-  inline-size: max(280px, 25vw - 24px);
-  padding-inline-end: 24px;
-  box-sizing: content-box;
-}
-
-/* "Step inside", under the carousel, fully rounded. */
-.rooms-cta {
-  display: grid;
-  justify-items: start;
-  margin-block-start: 32px; /* on top of the screen's 32px gap */
 }
 
 /* Each Room's own mood, keyed by `RoomId` (content.ts): its tint as a wash, framed in its
@@ -1141,66 +678,6 @@ main > .screen:first-child > .screen__inner,
   --room-accent: var(--sage);
   --room-tint: var(--sage-tint);
   --room-accent-text: var(--sage-text);
-}
-
-.room-slide .illustration {
-  border-color: var(--room-accent);
-  background: var(--room-tint);
-}
-
-.room-slide .illustration .icon {
-  stroke: var(--room-accent-text);
-}
-
-.illustration {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 12px;
-  padding: 16px;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-card);
-}
-
-.illustration--4x5 {
-  aspect-ratio: 4 / 5;
-}
-
-.illustration--3x2 {
-  aspect-ratio: 3 / 2;
-}
-
-.illustration--16x9 {
-  aspect-ratio: 16 / 9;
-}
-
-.illustration--21x9 {
-  aspect-ratio: 21 / 9;
-}
-
-/* Edge to edge: no side frame or rounding against the viewport. */
-.illustration--bleed {
-  border-inline: 0;
-  border-radius: 0;
-}
-
-.illustration--image {
-  display: block;
-  inline-size: 100%;
-  padding: 0;
-  border: 0;
-  object-fit: cover;
-}
-
-.illustration .icon {
-  inline-size: 48px;
-  block-size: 48px;
-  stroke: var(--accent);
-}
-
-.illustration__mark {
-  block-size: 72px;
-  color: var(--fg);
 }
 
 .get-app {
@@ -1260,33 +737,6 @@ main > .screen:first-child > .screen__inner,
 .button:disabled {
   cursor: progress;
   opacity: 0.7;
-}
-
-.card-grid {
-  display: grid;
-  gap: 16px;
-}
-
-/* As many 300px+ columns as fit (two on tablets, three on desktop); two cards share
-   the row instead of leaving a gap. `--row` keeps three across from tablet up. */
-@media (min-width: 768px) {
-  .card-grid {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px;
-  }
-
-  /* All side by side, one column per card. */
-  .card-grid--row {
-    grid-template-columns: none;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-  }
-}
-
-.card {
-  display: grid;
-  gap: 8px;
-  align-content: start;
 }
 
 .store-badges {
@@ -1405,22 +855,1438 @@ textarea.input {
   inset-inline-start: -10000px;
 }
 
+/* Postcards (Home and /rooms, owner-approved design 2026-12-09): drawn scenes, paper frames,
+   tape and stamps. Display headings end on an italic beat in the accent. */
+
+.display,
+.display-2,
+.display-3 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.display {
+  font-size: clamp(3.75rem, 1.5rem + 9vw, 9.5rem);
+  line-height: 0.92;
+}
+
+.display-2 {
+  font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.5rem);
+  line-height: 1.02;
+}
+
+.display-3 {
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
+  line-height: 1.04;
+}
+
+:is(.display, .display-2, .display-3) em {
+  color: var(--accent);
+}
+
+/* A line in the heading face's italic: the belief under the hero, small section labels. */
+.belief,
+.serif-label,
+.store-pills__soon {
+  font-family: var(--font-heading);
+  font-style: italic;
+}
+
+.belief {
+  max-inline-size: 26em;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.3;
+}
+
+.serif-label {
+  font-size: 1.375rem;
+  color: var(--accent);
+}
+
+.serif-label--room {
+  color: var(--room-accent-text);
+}
+
+/* Drawn scenes: fills and strokes on palette tokens, Room ones from the nearest data-room. */
+.art {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.art text {
+  font-family: var(--font-body);
+}
+
+.art .serif {
+  font-family: var(--font-heading);
+  font-style: italic;
+}
+
+.art .caps {
+  letter-spacing: 0.14em;
+}
+
+.f-none { fill: none; }
+.f-paper { fill: var(--paper); }
+.f-ground { fill: var(--ground); }
+.f-ink { fill: var(--ink); }
+.f-night { fill: var(--purple-night); }
+.f-purple { fill: var(--purple); }
+.f-glow { fill: var(--purple-glow); }
+.f-accent { fill: var(--room-accent); }
+.f-tint { fill: var(--room-tint); }
+.f-text { fill: var(--room-accent-text); }
+.s-night { stroke: var(--purple-night); }
+.s-accent { stroke: var(--room-accent); }
+.s-text { stroke: var(--room-accent-text); }
+.s-faint { stroke: color-mix(in srgb, var(--ink) 8%, transparent); }
+.s-ink-soft { stroke: color-mix(in srgb, var(--ink) 20%, transparent); }
+
+/* A paper frame with tape across the top. */
+.postcard {
+  position: relative;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  background: var(--paper);
+}
+
+.postcard__tape {
+  position: absolute;
+  inset-block-start: -13px;
+  inset-inline-start: 40%;
+  inline-size: 90px;
+  block-size: 26px;
+  background: var(--purple-glow);
+  opacity: 0.8;
+}
+
+/* Home: the slogan over four snapshots on a flight path. Words under the picture on phones. */
+.home-hero {
+  display: grid;
+  max-inline-size: 1360px;
+  margin-inline: auto;
+  padding-block: 24px 64px;
+}
+
+.home-hero__words {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .home-hero {
+    position: relative;
+    align-content: end;
+    min-block-size: 800px;
+    padding-block: 0 90px;
+  }
+
+  .home-hero .hero-art {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+  }
+}
+
+.album {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+  padding-block: 100px 120px;
+}
+
+.album__words {
+  display: grid;
+  gap: 24px;
+}
+
+.album-art {
+  justify-self: center;
+  max-inline-size: 420px;
+}
+
+@media (min-width: 900px) {
+  .album {
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap: 80px;
+  }
+}
+
+/* Centred section openings. */
+.intro {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.intro .lead {
+  max-inline-size: 34em;
+}
+
+.button--large {
+  min-block-size: 56px;
+  padding: 16px 34px;
+}
+
+/* Every Room's tools as stamps, each Room beside its own scene. */
+.furnished {
+  padding-block: 130px 140px;
+}
+
+.furnished__inner {
+  display: grid;
+  gap: 140px;
+}
+
+.room-spread {
+  display: grid;
+  gap: 48px;
+}
+
+.room-spread__head {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+
+.room-spread__words {
+  display: grid;
+  gap: 16px;
+}
+
+.room-postcard {
+  justify-self: center;
+  inline-size: 100%;
+  max-inline-size: 470px;
+  rotate: -2deg;
+}
+
+@media (min-width: 900px) {
+  .room-spread__head {
+    grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+    gap: 72px;
+  }
+
+  /* Every other Room on Home puts its scene on the right. */
+  .room-spread:nth-child(odd) .room-spread__head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 470px);
+  }
+
+  .room-spread:nth-child(odd) .room-postcard {
+    order: 2;
+    rotate: 2deg;
+  }
+}
+
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px 18px;
+}
+
+.stamp {
+  flex: 1 1 230px;
+  max-inline-size: 270px;
+  padding: 8px;
+  border: 2px dashed color-mix(in srgb, var(--ink) 16%, transparent);
+  background: var(--paper);
+}
+
+.stamp:nth-child(8n + 1) { rotate: -2deg; }
+.stamp:nth-child(8n + 2) { rotate: 1.5deg; }
+.stamp:nth-child(8n + 3) { rotate: -1deg; }
+.stamp:nth-child(8n + 4) { rotate: 2deg; }
+.stamp:nth-child(8n + 5) { rotate: 1deg; }
+.stamp:nth-child(8n + 6) { rotate: -1.5deg; }
+.stamp:nth-child(8n + 7) { rotate: 2deg; }
+.stamp:nth-child(8n) { rotate: -1deg; }
+
+.stamp__face {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  block-size: 100%;
+  padding: 16px 16px 18px;
+  background: var(--room-tint);
+}
+
+.stamp__name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.stamp p {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--room-accent-text);
+}
+
+/* What every Room has, written on the back of a postcard. */
+.every {
+  padding-block: 140px 60px;
+}
+
+.postcard-back {
+  display: grid;
+  gap: 40px;
+  max-inline-size: 1040px;
+  margin-inline: auto;
+  padding: 40px 24px;
+  rotate: -1deg;
+}
+
+.postcard-back__message {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.every__list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+
+.every__list dt {
+  font-weight: 600;
+}
+
+.every__list dd {
+  margin: 0;
+}
+
+.postcard-back__address {
+  display: grid;
+  align-content: space-between;
+  gap: 28px;
+  padding-block-start: 32px;
+  border-block-start: 1px solid var(--line);
+}
+
+.postcard-back__stamp {
+  justify-self: end;
+  inline-size: 112px;
+  padding: 6px;
+  border: 2px dashed color-mix(in srgb, var(--ink) 16%, transparent);
+  background: var(--paper);
+  rotate: 4deg;
+}
+
+.postcard-back__address ul {
+  display: grid;
+  gap: 22px;
+}
+
+.postcard-back__address li {
+  padding-block-end: 6px;
+  border-block-end: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-style: italic;
+  color: var(--accent);
+}
+
+@media (min-width: 900px) {
+  .postcard-back {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 56px;
+    padding: 56px;
+  }
+
+  .postcard-back__address {
+    padding-block-start: 0;
+    padding-inline-start: 48px;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--line);
+  }
+}
+
+.vault {
+  display: grid;
+  justify-items: center;
+  gap: 40px;
+  padding-block: 100px 120px;
+  text-align: center;
+}
+
+.vault-strip {
+  max-inline-size: 1000px;
+}
+
+/* A Night panel with an arched top: the promise, and the rules on /rooms. */
+.arch-panel {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  max-inline-size: 1100px;
+  margin-inline: auto;
+  padding: 96px 24px 56px;
+  border-radius: 160px 160px 24px 24px;
+  text-align: center;
+}
+
+.arch-panel__mark {
+  block-size: 80px;
+}
+
+.arch-panel .lead {
+  max-inline-size: 32em;
+}
+
+@media (min-width: 768px) {
+  .arch-panel {
+    padding: 130px 64px 96px;
+    border-radius: 300px 300px 40px 40px;
+  }
+}
+
+.rules {
+  display: grid;
+  gap: 32px 56px;
+  max-inline-size: 880px;
+  margin: 16px 0 0;
+  text-align: start;
+}
+
+.rules dt {
+  font-family: var(--font-heading);
+  font-size: 1.625rem;
+}
+
+.rules dd {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .rules {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The closing ask. */
+.ask {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  padding-block: 120px 40px;
+  text-align: center;
+}
+
+.store-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.store-pills__soon {
+  font-size: 1.25rem;
+}
+
+/* The header's Download, filled in the accent. */
+.nav-pill > a {
+  padding-inline: 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.nav-links .nav-pill > a:is(:hover, :focus-visible, [aria-current='page']) {
+  background: var(--fg);
+  color: var(--bg);
+  text-decoration: none;
+}
+
+/* Phones: a slimmer pill, so the five links still share one row at 360px. */
+@media (max-width: 639px) {
+  .nav-pill > a {
+    padding-inline: 10px;
+  }
+
+  .site-header .nav-links {
+    column-gap: 8px;
+  }
+
+  /* The snapshots run wider than the screen, so their captions stay readable. */
+  .home-hero {
+    overflow: hidden;
+  }
+
+  .home-hero .hero-art {
+    inline-size: 130%;
+    margin-inline-start: -15%;
+  }
+
+  /* The path's open sky sits under the slogan, as on wider screens. */
+  .home-hero__words {
+    margin-block-start: -24vw;
+  }
+
+  /* Two doors a row. */
+  .doors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 14px;
+    justify-self: stretch;
+  }
+
+  .doors .door-tab {
+    inline-size: 100%;
+  }
+
+  .doors .door-tab__scene {
+    block-size: 96px;
+  }
+
+  .doors .door-tab__name {
+    font-size: 1.25rem;
+  }
+}
+
+/* /rooms: the Rooms as doors. Hovering one opens its door and lights the doorway; a click
+   glides down to that Room (Rooms.tsx). */
+.rooms-hero {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding-block: 96px 40px;
+  text-align: center;
+}
+
+.doors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  padding-block-start: 48px;
+}
+
+.doors li:nth-child(1) { --tilt: -4deg; }
+.doors li:nth-child(2) { --tilt: 2deg; }
+.doors li:nth-child(3) { --tilt: -2deg; }
+.doors li:nth-child(4) { --tilt: 4deg; }
+
+.door-tab {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  inline-size: 220px;
+  padding: 12px 12px 18px;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  background: var(--paper);
+  color: var(--fg);
+  text-align: start;
+  cursor: pointer;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.door-tab .postcard__tape {
+  inset-inline-start: calc(50% - 38px);
+  inset-block-start: -11px;
+  inline-size: 76px;
+  block-size: 22px;
+}
+
+.door-tab:hover,
+.door-tab:focus-visible {
+  transform: translateY(-10px);
+}
+
+.door-tab:focus-visible {
+  outline-offset: 4px;
+}
+
+.door-tab__scene {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 130px;
+  overflow: hidden;
+  background: var(--room-tint);
+}
+
+.door-tab__door,
+.door-tab__way {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 20px;
+  inline-size: 70px;
+  block-size: 80px;
+  border-radius: 35px 35px 0 0;
+}
+
+.door-tab__way {
+  background: var(--ground);
+  opacity: 0.35;
+  transition: opacity 700ms ease;
+}
+
+.door-tab__door {
+  background: var(--room-accent);
+  transform: perspective(320px) rotateY(0deg);
+  transform-origin: left center;
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.door-tab__spill {
+  position: absolute;
+  inset-block-end: -10px;
+  inset-inline-start: -20px;
+  inline-size: 150px;
+  block-size: 46px;
+  border-radius: 50%;
+  background: var(--ground);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease;
+}
+
+.door-tab__lamp {
+  position: absolute;
+  inset-block-start: 26px;
+  inset-inline-end: 26px;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 50%;
+  background: var(--ground);
+  opacity: 0.7;
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease;
+}
+
+.door-tab:is(:hover, :focus-visible) .door-tab__door {
+  transform: perspective(320px) rotateY(-68deg);
+}
+
+.door-tab:is(:hover, :focus-visible) .door-tab__way {
+  opacity: 1;
+}
+
+.door-tab:is(:hover, :focus-visible) .door-tab__spill {
+  opacity: 0.85;
+  transform: scale(1);
+}
+
+.door-tab:is(:hover, :focus-visible) .door-tab__lamp {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+.door-tab__name {
+  padding: 4px 6px 0;
+  font-family: var(--font-heading);
+  font-size: 1.625rem;
+}
+
+.door-tab__for {
+  padding-inline: 6px;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-style: italic;
+  color: var(--room-accent-text);
+}
+
+/* Each Room's tools step by step, on taped cards. */
+.room-guide {
+  padding-block: 140px 40px;
+  scroll-margin-block-start: var(--header-height);
+}
+
+.room-guide:focus {
+  outline: none;
+}
+
+.room-guide__inner,
+.house-tools__inner {
+  display: grid;
+  gap: 72px;
+}
+
+.room-guide__also {
+  font-size: 0.9375rem;
+  color: var(--room-accent-text);
+}
+
+.house-tools {
+  padding-block: 140px;
+}
+
+.guides {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 48px 40px;
+}
+
+.guide {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  flex: 1 1 440px;
+  max-inline-size: 540px;
+  padding: 36px 28px 32px;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  background: var(--paper);
+}
+
+.guide:nth-child(6n + 1) { rotate: -1.2deg; }
+.guide:nth-child(6n + 2) { rotate: 0.8deg; }
+.guide:nth-child(6n + 3) { rotate: -0.6deg; }
+.guide:nth-child(6n + 4) { rotate: 1.1deg; }
+.guide:nth-child(6n + 5) { rotate: -0.9deg; }
+.guide:nth-child(6n) { rotate: 0.7deg; }
+
+/* Two columns from desktop: every second card sits a little lower. */
+@media (min-width: 1024px) {
+  .guide {
+    padding-inline: 36px;
+  }
+
+  .guide:nth-child(even) {
+    margin-block-start: 56px;
+  }
+}
+
+.guide .postcard__tape {
+  inset-block-start: -12px;
+  inset-inline-start: 40px;
+  inline-size: 84px;
+  block-size: 24px;
+  background: var(--room-accent);
+  opacity: 0.7;
+}
+
+.guide__name {
+  font-size: 2.125rem;
+  line-height: 1.1;
+}
+
+.guide__hook,
+.guide__number {
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: var(--room-accent-text);
+}
+
+.guide__hook {
+  font-size: 1.3125rem;
+  line-height: 1.3;
+}
+
+.guide__steps {
+  display: grid;
+  gap: 12px;
+  line-height: 1.5;
+}
+
+.guide__steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.guide__number {
+  flex: none;
+  inline-size: 20px;
+  font-size: 1.625rem;
+  line-height: 1;
+}
+
+.guide__note {
+  padding-block-start: 12px;
+  border-block-start: 1px dashed color-mix(in srgb, var(--ink) 20%, transparent);
+  font-size: 0.9375rem;
+  color: var(--room-accent-text);
+}
+
+/* Tools that belong to no one Room: glow tape, Night words. */
+.guides--house .postcard__tape {
+  background: var(--purple-glow);
+  opacity: 0.8;
+}
+
+.guides--house :is(.guide__hook, .guide__number) {
+  color: var(--accent);
+}
+
+/* The other pages in the Postcards look (Mission, Pledge, Creators, Careers; owner-approved
+   2026-12-09), and its light touch on the legal pages. */
+
+.display--page {
+  max-inline-size: 11em;
+  font-size: clamp(3rem, 1.4rem + 5.6vw, 6.75rem);
+  line-height: 0.95;
+}
+
+.display--legal {
+  font-size: clamp(3rem, 1.6rem + 5vw, 6.5rem);
+  line-height: 0.95;
+}
+
+.art .heading {
+  font-family: var(--font-heading);
+}
+
+.page-hero {
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+  padding-block: 96px 24px;
+  text-align: center;
+}
+
+.page-hero > .art {
+  margin-block-start: 24px;
+}
+
+.tabs-art {
+  max-inline-size: 1160px;
+}
+
+/* Phones: the tabs run wider than the screen, so their names stay readable. */
+@media (max-width: 639px) {
+  .page-hero {
+    overflow: hidden;
+  }
+
+  .page-hero .tabs-art {
+    inline-size: 125%;
+    max-inline-size: none;
+  }
+}
+
+.ticket-art {
+  max-inline-size: 860px;
+}
+
+.posts-art {
+  max-inline-size: 820px;
+}
+
+/* A section with room above it. */
+.band {
+  display: grid;
+  gap: 64px;
+  padding-block-start: 140px;
+}
+
+.band--flush {
+  padding-block-start: 0;
+}
+
+.paper-band {
+  margin-block-start: 140px;
+  padding-block: 130px 140px;
+}
+
+.serif-text {
+  font-family: var(--font-heading);
+  font-size: 1.3125rem;
+  line-height: 1.55;
+}
+
+.serif-text--large {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5625rem);
+}
+
+/* Mission: the people, then the question in big italic. */
+.story-lines {
+  display: grid;
+  justify-items: center;
+  gap: 36px;
+  max-inline-size: 1000px;
+  padding-block-start: 120px;
+  text-align: center;
+}
+
+.story-lines > p {
+  max-inline-size: 36em;
+}
+
+.quote-line {
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--accent);
+}
+
+/* Words beside a picture; stacked, words first, on narrow screens. */
+.side-by-side {
+  display: grid;
+  gap: 56px;
+  align-items: center;
+}
+
+.side-by-side--top {
+  align-items: start;
+}
+
+.side-by-side__words {
+  display: grid;
+  gap: 22px;
+}
+
+.side-by-side__art {
+  justify-self: center;
+  inline-size: 100%;
+  max-inline-size: 460px;
+  rotate: 2deg;
+}
+
+@media (min-width: 900px) {
+  .side-by-side {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    gap: 72px;
+  }
+
+  .side-by-side--top {
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  }
+}
+
+/* Taped notes: numbered promises (Mission), tinted traits (Careers). */
+.notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.note {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  flex: 1 1 280px;
+  max-inline-size: 360px;
+  padding: 40px 30px 34px;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  background: var(--paper);
+}
+
+.notes--two .note {
+  flex-basis: 380px;
+  max-inline-size: 520px;
+  padding: 48px 40px 40px;
+}
+
+.note:nth-child(3n + 1) { rotate: -1.6deg; }
+.note:nth-child(3n + 2) { rotate: 1.2deg; }
+.note:nth-child(3n) { rotate: -0.8deg; }
+
+@media (min-width: 900px) {
+  .note:nth-child(2) {
+    margin-block-start: 56px;
+  }
+}
+
+.note--tinted {
+  border: 0;
+  background: var(--room-tint);
+}
+
+.note--tinted p {
+  color: var(--room-accent-text);
+}
+
+.note__numeral {
+  font-family: var(--font-heading);
+  font-size: 5.5rem;
+  font-style: italic;
+  line-height: 0.8;
+  color: var(--accent);
+}
+
+.note__title {
+  font-size: clamp(2rem, 1.7rem + 1vw, 2.5rem);
+  line-height: 1.05;
+}
+
+/* Pledge: the why as a letter, the belief as one big line. */
+.letter-card {
+  display: grid;
+  gap: 18px;
+  inline-size: 100%;
+  max-inline-size: 760px;
+  justify-self: center;
+  padding: clamp(40px, 6vw, 64px);
+  rotate: -1deg;
+}
+
+.statement-line {
+  max-inline-size: 1040px;
+  justify-self: center;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.875rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.statement-line em {
+  color: var(--accent);
+}
+
+/* A section a button glides to (scrollToSection): it lands below the sticky header. */
+.scroll-target {
+  scroll-margin-block-start: var(--header-height);
+}
+
+.scroll-target:focus {
+  outline: none;
+}
+
+/* The arch panel as a section of its own. */
+.arch-section {
+  padding-block-start: 140px;
+}
+
+.ask .lead {
+  max-inline-size: 32em;
+}
+
+/* Careers: How we work on the back of a postcard, the Mark as its stamp. */
+.every__list--serif dt {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.postcard-back__stamp--mark > span {
+  display: grid;
+  place-items: center;
+  block-size: 120px;
+}
+
+.postcard-back__stamp--mark .mark {
+  block-size: 54px;
+}
+
+.postcard-back__address a {
+  color: inherit;
+}
+
+/* Careers: the role that isn't written yet. */
+.open-role {
+  display: grid;
+  gap: 16px;
+  inline-size: 100%;
+  max-inline-size: 620px;
+  justify-self: center;
+  padding: clamp(36px, 5vw, 56px) clamp(24px, 5vw, 48px);
+  border: 2px dashed color-mix(in srgb, var(--purple-night) 35%, transparent);
+  rotate: 1.2deg;
+}
+
+/* Creators: the two questions, the perks, the tiers, the sum, the questions, the form. */
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.pair > * {
+  flex: 1 1 380px;
+  max-inline-size: 540px;
+}
+
+.pair > :first-child .qa-card { rotate: -1.2deg; }
+.pair > :last-child .qa-card { rotate: 1deg; }
+
+.qa-card {
+  display: grid;
+  gap: 12px;
+  padding: 44px 40px;
+}
+
+.qa-card .postcard__tape {
+  background: var(--room-accent);
+  opacity: 0.7;
+}
+
+.qa-card__question {
+  font-size: 2.125rem;
+  line-height: 1.1;
+}
+
+.stamps--wide .stamp {
+  flex-basis: 300px;
+  max-inline-size: 340px;
+}
+
+.tiers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 28px;
+}
+
+.tier-stamp {
+  flex: 0 1 290px;
+  padding: 10px;
+  border: 2px dashed color-mix(in srgb, var(--ink) 16%, transparent);
+  background: var(--paper);
+  rotate: -2deg;
+}
+
+.tier-stamp:nth-child(2) {
+  flex-basis: 330px;
+  rotate: 1deg;
+}
+
+.tier-stamp:nth-child(3) {
+  flex-basis: 380px;
+  rotate: -1deg;
+}
+
+.tier-stamp__face {
+  display: grid;
+  gap: 8px;
+  padding: 28px 26px 30px;
+}
+
+.tier-stamp__share {
+  font-size: 5rem;
+  line-height: 0.95;
+  color: var(--accent);
+}
+
+.tier-stamp:nth-child(2) .tier-stamp__share { font-size: 5.75rem; }
+.tier-stamp:nth-child(3) .tier-stamp__share { font-size: 6.5rem; }
+
+.tier-stamp__pool {
+  display: grid;
+  gap: 4px;
+  margin-block-start: 10px;
+  padding: 14px 16px;
+  border: 1px dashed var(--accent);
+  font-size: 0.9375rem;
+}
+
+.receipt {
+  display: grid;
+  gap: 14px;
+  padding: 40px 36px 32px;
+  rotate: -1.5deg;
+}
+
+.receipt__title {
+  font-size: 1.875rem;
+  line-height: 1.1;
+}
+
+.receipt__rows {
+  display: grid;
+  margin: 0;
+}
+
+.receipt__rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 10px;
+  border-block-end: 1px dashed color-mix(in srgb, var(--ink) 20%, transparent);
+}
+
+.receipt__rows dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The last row is the answer. */
+.receipt__rows > div:last-child {
+  padding-block-start: 16px;
+  border: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
+  color: var(--accent);
+}
+
+.rule-list {
+  display: grid;
+  margin: 0;
+}
+
+.rule-list > div {
+  padding-block: 16px;
+  border-block-start: 1px solid var(--line);
+}
+
+.rule-list dt {
+  font-family: var(--font-heading);
+  font-size: 1.625rem;
+}
+
+.rule-list dd {
+  margin: 0;
+}
+
+.faq-card {
+  display: grid;
+  gap: 12px;
+  max-inline-size: 1040px;
+  justify-self: center;
+  inline-size: 100%;
+  padding: clamp(40px, 5vw, 56px) clamp(24px, 5vw, 56px) 40px;
+  rotate: -0.8deg;
+}
+
+.faq-card__list {
+  margin-block-start: 16px;
+}
+
+.faq-card__list details {
+  border-block-start: 1px solid var(--line);
+}
+
+.faq-card__list summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-block-size: 64px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-card__list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-card__list summary h3 {
+  font-size: 1.625rem;
+  font-weight: 400;
+}
+
+.faq-card__list summary .icon {
+  flex: none;
+  stroke: var(--accent);
+  transition: transform 200ms ease-out;
+}
+
+.faq-card__list details[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+.faq-card__list details > p {
+  max-inline-size: 34em;
+  padding-block-end: 16px;
+}
+
+.arch-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  max-inline-size: 880px;
+  margin: 8px 0 0;
+  text-align: start;
+}
+
+.arch-steps li {
+  display: flex;
+  flex: 1 1 220px;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.arch-steps strong {
+  display: block;
+  font-weight: 500;
+}
+
+.arch-steps__number {
+  font-family: var(--font-heading);
+  font-size: 2.75rem;
+  font-style: italic;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.form-card {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  inline-size: 100%;
+  max-inline-size: 560px;
+  margin-block-start: 16px;
+  padding: 44px clamp(20px, 5vw, 40px) 32px;
+  text-align: start;
+  rotate: 1deg;
+}
+
+.form-card .creator-form {
+  padding: 0;
+  border: 0;
+}
+
+/* Contact: one postcard per inbox, a Room-tinted stamp in the corner, addressed to its email. */
+.band--near {
+  padding-block-start: 56px;
+}
+
+.inbox-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.inbox-cards > li {
+  flex: 1 1 300px;
+  max-inline-size: 360px;
+}
+
+.inbox-cards > li:nth-child(1) .inbox-card { rotate: -1.5deg; }
+.inbox-cards > li:nth-child(2) .inbox-card { rotate: 1deg; }
+.inbox-cards > li:nth-child(3) .inbox-card { rotate: -0.8deg; }
+
+@media (min-width: 1024px) {
+  .inbox-cards > li:nth-child(2) {
+    margin-block-start: 48px;
+  }
+}
+
+.inbox-card {
+  display: grid;
+  gap: 14px;
+  padding: 40px 30px 30px;
+}
+
+.inbox-card__stamp {
+  justify-self: end;
+  padding: 5px;
+  border: 2px dashed color-mix(in srgb, var(--ink) 16%, transparent);
+  rotate: 4deg;
+}
+
+.inbox-card__stamp > span {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 64px;
+  background: var(--room-tint);
+}
+
+.inbox-card__stamp .icon {
+  stroke: var(--room-accent-text);
+}
+
+.inbox-card__address {
+  padding-block: 14px 6px;
+  border-block-end: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.inbox-card__address a {
+  color: inherit;
+}
+
+/* Legal: contents on a taped card, the text plain beside it. */
+.policy {
+  display: grid;
+  gap: 56px;
+  align-items: start;
+}
+
+.policy__contents {
+  position: relative;
+  padding: 40px 28px 28px;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  background: var(--paper);
+}
+
+.policy__contents-title {
+  margin-block-end: 8px;
+  font-family: var(--font-heading);
+  font-size: 1.625rem;
+}
+
+.policy__contents li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.policy__contents a {
+  display: inline-block;
+  padding-block: 10px; /* 44px touch target */
+  color: var(--fg);
+  line-height: 1.35;
+}
+
+.policy__number {
+  flex: none;
+  min-inline-size: 26px;
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: var(--accent);
+  text-align: end;
+}
+
+.policy__body {
+  display: grid;
+  gap: 64px;
+  max-inline-size: 700px;
+}
+
+.policy__section {
+  display: grid;
+  gap: 16px;
+  scroll-margin-block-start: calc(var(--header-height) + 24px);
+}
+
+.policy__title {
+  font-size: clamp(1.875rem, 1.6rem + 0.8vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.policy__title .policy__number {
+  margin-inline-end: 6px;
+}
+
+.policy__panel {
+  padding: 24px 28px;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  background: var(--paper);
+}
+
+@media (min-width: 900px) {
+  .policy {
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 72px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
     transition: none !important;
-  }
-
-  /* A still row to scroll by hand instead of the loop. */
-  .carousel {
-    overflow-x: auto;
-  }
-
-  .carousel__track {
-    padding-inline-start: var(--gutter);
-  }
-
-  .room-slide[aria-hidden] {
-    display: none;
   }
 }

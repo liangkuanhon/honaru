@@ -39,30 +39,31 @@ trust the person behind it?
 
 This site is not the product. The Rooms live only in the mobile app.
 
-- **Do:** the belief, one human moment, the four Rooms as a feeling, reviews, the
-  mission, the pledge, careers, contact, download or waitlist.
-- **Don't:** feature tours, per-Room pages, app-screen walkthroughs, pricing, sign-in,
-  onboarding, a journal or milestones feed, stat strips. Detail gets its own page, never
-  more home sections.
+- **Do:** the belief, what Honaru does (each Room's real tools, with a hook each; owner,
+  2026-12-09), how the tools work on `/rooms`, reviews, the mission, the pledge, careers,
+  contact, download or waitlist.
+- **Don't:** per-Room pages, app screenshots, pricing or tiers, sign-in, onboarding, a
+  journal or milestones feed, stat strips.
 
 ## 4. Pages
 
-Header: Mission and Pledge on the left, the brand centred, Download and Careers on the
-right; Download is not a page, only a hover card with the App Store QR code. Footer
+Header: Mission, Pledge and Creators on the left, the brand centred, Download and Careers
+on the right; Download is a Night pill linking to `/download`, with a QR hover card. Footer
 (ink): brand, X / Instagram / TikTok / YouTube icons and copyright on the left; Index and Legal links on the right.
 
 | Route | Screens |
 | --- | --- |
-| `/` | Hero (the belief) · the problem as one human moment · the four Rooms on a slow loop |
-| `/mission` | The mission over a 16:9 image · why we exist, with a 3:2 illustration · two numbered promises · "how we decide" pull quote over a 21:9 strip · "Honaru started with a real reason", linking to `/pledge` · waitlist |
-| `/pledge` | "Giving back" hero · why this matters to me (the founder's own words) · what we'll do · closing |
-| `/careers` | Hero · who we hope to meet · how we work, with a button to `/mission` · open roles · closing |
-| `/rooms` | "Every relationship gets a room of its own." · one screen per Room in its tint: who it is for, the feeling, the place (owner's copy). Linked only from the footer (Resources → Rooms) and the carousel's "Step inside" button; never in the header |
+| `/` | Postcards (owner-approved, 2026-12-09): "People, not tabs." and the belief over four Room snapshots on a flight path · what Honaru is, beside an album stack · "Every Room comes fully furnished." with "Step inside" to `/rooms`, then each Room's scene and its tools as stamps (paper screen) · what every Room has, on a postcard's back · the Vault · the promise in a Night arch · Google Play |
+| `/mission` | The mission over six tabs drifting into one home · the people and "why six apps?" · why we exist, beside chat bubbles thinning to one line · two numbered promises on taped notes · "how we decide" in a Night arch · "Honaru started with a real reason", linking to `/pledge` |
+| `/pledge` | "Giving back" over a ticket home · why this matters (the founder's own words) as a letter · the belief · what we promise in a Night arch · closing |
+| `/careers` | Hero · who we hope to meet, on tinted notes · how we work on a postcard's back, with a button to `/mission` · open roles as an empty dashed card · Night arch closing |
+| `/rooms` | "Step inside." · four door postcards (hover opens the door and lights the doorway; a click glides to that Room, no `#` in the address) · per Room: its scene, title and lead, then its own tools as taped how-to cards (a hook and three steps) · the shared tools · what every Room has · "Fair by design" rules in a Night arch · Google Play. Linked from Home's "Step inside" and the footer; never the header |
 | `/contact` | Three inboxes: support@, careers@, hello@ for everything else |
 | `/privacy` | Privacy note |
 
-Home, `/mission` and `/pledge` are built from full screens alternating ground and ink.
-Inner pages are ground.
+Mission, Pledge, Creators and Careers use the Postcards look too (owner-approved, 2026-12-09):
+a display hero over a drawn scene, taped notes and stamps, a paper screen, a Night arch.
+Legal pages get only the display title, a taped contents card and plain text. Contact is a postcard per inbox.
 
 ## 5. Visual language
 
@@ -82,13 +83,14 @@ value except `public/favicon.png` (the kit's mark rendered as is, 192px, transpa
 | --- | --- | --- |
 | `--ground` | `#FAF8F5` | Background; text on ink |
 | `--ink` | `#17151C` | Text and headlines; the alternate screens |
-| `--purple` | `#4A3A8C` | Honaru Purple: buttons, links, focus, the hero's accent words; the logo's left arch, and its overlap on ink |
+| `--purple` | `#4A3A8C` | Honaru Purple: the logo's left arch, and its overlap on ink; not interface (owner, 2026-12-09) |
 | `--purple-light` | `#A794E8` | Purple on ink (Purple itself is 2.0:1 there); the logo's right arch on ink |
 | `--purple-glow` | `#C3B5F1` | The logo's right arch on ground; text selection on ground; never text |
-| `--purple-night` | `#2F2560` | Night: the logo's overlap on ground, and nothing else |
+| `--purple-night` | `#2F2560` | Night: the accent on ground (buttons, links, focus, italic accent words; 12.7:1), the Night panels, the logo's overlap on ground |
+| `--paper` | `#FFFFFF` | Postcards, stamps, how-to cards and the paper screens |
 
-Primary buttons are Purple with ground text on ground screens, and Purple Light with ink
-text on ink screens. Use Purple sparingly, for what people should notice, and never to
+Primary buttons are Night with ground text on ground and paper, and Purple Light with ink
+text on ink screens; on a Night panel the accent is Purple Glow (7.2:1). Use the accent sparingly, for what people should notice, and never to
 mean "premium".
 
 **Room colours**
@@ -136,7 +138,8 @@ mean "premium".
 ### Type
 
 - **Newsreader** (weight 500, optical sizing) for h1-h3, as the kit has it for titles and the
-  wordmark.
+  wordmark. Display headings (Home, `/rooms`) run at 400 and end on an italic beat in the
+  accent ("People, *not tabs.*"); the italic face is self-hosted too.
 - **DM Sans** (300-600) for everything else; 600 where something should read as bold. The
   kit allows nothing above SemiBold.
 - Both self-hosted with `font-display: block` and no system-font fallback, so every device
@@ -160,15 +163,16 @@ mean "premium".
 - Wordmark: lowercase "honaru" in Newsreader Medium, outlined in the kit's logo file and
   drawn by `Logo` from that path. Never retype it.
 - Icons: line only on a 24px grid. No filled icons, no emoji.
-- No stock photos. Until real art exists, `Illustration` holds the space at its final
-  aspect ratio (4:5, 3:2, 16:9, 21:9), labelled with what the image should show.
+- No stock photos. Pictures are drawn inline SVG scenes (postcards, tabs, a ticket, posts),
+  in palette colours only.
 
 ## 6. Motion
 
-- Allowed: the hero tagline fading in as two beats; the slow Rooms loop (no pause control,
-  by the owner's choice); the header easing between tones; hover colour changes.
-- Not allowed: scroll-triggered effects, parallax, bouncing, confetti.
-- Reduced motion stops all of it and turns the Rooms loop into a still, scrollable row.
+- Allowed: the header easing between tones; hover colour changes; on `/rooms`, a door
+  postcard lifting, its door swinging open and its light brightening on hover or focus, and
+  the smooth scroll to a Room on click.
+- Not allowed: scroll-triggered effects, parallax, bouncing, confetti, carousels.
+- Reduced motion stops all of it; the scroll to a Room jumps instead.
 
 ## 7. Voice and copy
 
@@ -181,7 +185,8 @@ mean "premium".
 
 - British spelling. Sentence case. No exclamation marks. Never "revolutionise",
   "seamless" or "all-in-one".
-- Rooms are described by feeling, never by feature ("Just the two of you").
+- Rooms lead with a feeling ("Just the two of you"), then say what their tools really do,
+  each with a punchy hook. Tools match the app repo's `docs/features`; no tiers or prices.
 - Never invent achievements, numbers, quotes, partners, platforms, dates or legal text.
   Anything unconfirmed is a visible `[placeholder]`.
 - Reviews are real and quoted with permission, or stay placeholders.

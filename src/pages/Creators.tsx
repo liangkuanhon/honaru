@@ -1,13 +1,16 @@
 import { Icon } from '../components/Icon'
 import { CreatorForm } from '../components/forms'
-import { AppCard, CardGrid, EmailLink, Mark, RoomSquares, Screen } from '../components/ui'
-import { creators } from '../content'
+import { ArchPanel, Beats, PageHero, Postcard, PostsArt, Stamp } from '../components/Postcards'
+import { EmailLink } from '../components/ui'
+import { creators, type RoomId } from '../content'
+import { scrollToSection } from '../router'
 
-const numbered = (index: number) => String(index + 1).padStart(2, '0')
+const cycle: RoomId[] = ['couple', 'family', 'friends', 'travel']
 
 /**
- * What the program and Honaru are, why join, the terms in the open, who we hope to meet,
- * questions, and the application. The agreement is sent after approval, never from here.
+ * Creators (owner-approved Postcards design, 2026-12-09): what the program is, the perks as
+ * stamps, the terms in the open, who we hope to meet, questions, then the application. The
+ * agreement is sent after approval, never from here.
  */
 export function Creators() {
   const { program, app } = creators.intro
@@ -15,156 +18,164 @@ export function Creators() {
 
   return (
     <>
-      <Screen>
-        <p className="overline">{creators.label}</p>
-        <h1 className="hero__tagline">{creators.title}</h1>
-        <p className="lead">{creators.lead}</p>
-        <div className="button-row">
-          <a href="#apply" className="button button--primary">
+      <PageHero label={creators.label} title={creators.title} accent={creators.accent} lead={creators.lead}>
+        <div className="store-pills">
+          <button type="button" className="button button--primary button--large" onClick={() => scrollToSection('apply')}>
             {creators.apply}
-          </a>
-          <a href="#terms" className="button button--secondary">
+          </button>
+          <button type="button" className="button button--secondary button--large" onClick={() => scrollToSection('terms')}>
             {creators.seeTerms}
-          </a>
+          </button>
         </div>
-        <CardGrid>
-          <AppCard glyph={<Mark />} label={program.label} title={program.question}>
-            {program.answer}
-          </AppCard>
-          <AppCard glyph={<RoomSquares />} label={app.label} title={app.question}>
-            {app.answer}
-          </AppCard>
-        </CardGrid>
-      </Screen>
+        <PostsArt />
+      </PageHero>
 
-      <Screen tone="ink">
-        <h2 className="title">{creators.perks.title}</h2>
-        <CardGrid>
-          {creators.perks.items.map((perk, index) => (
-            <AppCard key={perk.title} glyph={<Icon name={perk.icon} />} label={numbered(index)} title={perk.title}>
-              {perk.text}
-            </AppCard>
+      <section className="container band" aria-label="About the program">
+        <div className="pair">
+          {[program, app].map((item, index) => (
+            <div key={item.label} data-room={cycle[index * 2]}>
+              <Postcard className="qa-card">
+                <p className="serif-label">{item.label}</p>
+                <h2 className="qa-card__question">{item.question}</h2>
+                <p>{item.answer}</p>
+              </Postcard>
+            </div>
           ))}
-        </CardGrid>
-      </Screen>
-
-      <Screen id="terms">
-        <p className="overline">{terms.label}</p>
-        <h2 className="title">{terms.title}</h2>
-        <p className="lead">{terms.lead}</p>
-        <CardGrid row>
-          {terms.tiers.map((tier) =>
-            'pool' in tier && tier.pool ? (
-              // The Custodian: an ink card with an inner frame, the mark and the pool.
-              <article key={tier.label} className="app-card tier--top" data-tone="ink">
-                <div className="tier__frame">
-                  <div className="tier__head">
-                    <p className="overline">{tier.label}</p>
-                    <Mark />
-                  </div>
-                  <h3 className="tier__share">
-                    {tier.share} <span className="tier__pool">{tier.pool.mark}</span>
-                  </h3>
-                  <p>{tier.text}</p>
-                  <div className="tier__pool-text">
-                    <p className="overline">{tier.pool.title}</p>
-                    <p>{tier.pool.text}</p>
-                  </div>
-                </div>
-              </article>
-            ) : (
-              <article key={tier.label} className="app-card">
-                <p className="overline">{tier.label}</p>
-                <h3 className="tier__share">{tier.share}</h3>
-                <p>{tier.text}</p>
-              </article>
-            ),
-          )}
-        </CardGrid>
-        <div className="split split--top">
-          <div className="prose">
-            <h3 className="headline">{terms.example.title}</h3>
-            <ul className="framed-list framed-list--rows">
-              {terms.example.rows.map((row) => (
-                <li key={row.label}>
-                  <span>{row.label}</span>
-                  <span>{row.amount}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="caption">{terms.example.note}</p>
-          </div>
-          <div className="prose">
-            <h3 className="headline">{terms.rules.title}</h3>
-            <ul className="framed-list">
-              {terms.rules.items.map((rule) => (
-                <li key={rule.title}>
-                  <strong>{rule.title}</strong>
-                  <p>{rule.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
-      </Screen>
+      </section>
 
-      <Screen tone="ink">
-        <div className="split split--top">
-          <div className="prose">
-            <h2 className="title">{creators.people.title}</h2>
-            <p className="lead">{creators.people.lead}</p>
-          </div>
-          <ul className="framed-list">
-            {creators.people.items.map((item) => (
-              <li key={item.title}>
-                <h3 className="headline">{item.title}</h3>
-                <p>{item.text}</p>
+      <section className="container band" aria-labelledby="perks-title">
+        <header className="intro">
+          <p className="serif-label">{creators.perks.title}</p>
+          <h2 id="perks-title" className="display-2">
+            {creators.perks.heading.title} <em>{creators.perks.heading.accent}</em>
+          </h2>
+        </header>
+        <ul className="stamps stamps--wide">
+          {creators.perks.items.map((perk, index) => (
+            <Stamp key={perk.title} name={perk.title} hook={perk.text} room={cycle[index % cycle.length]} />
+          ))}
+        </ul>
+      </section>
+
+      <section id="terms" className="paper-band scroll-target" data-tone="paper" tabIndex={-1} aria-labelledby="terms-title">
+        <div className="container band band--flush">
+          <header className="intro">
+            <p className="serif-label">{terms.label}</p>
+            <h2 id="terms-title" className="display-2">
+              <Beats text={terms.title} accent={terms.accent} />
+            </h2>
+            <p className="lead">{terms.lead}</p>
+          </header>
+          <ul className="tiers">
+            {terms.tiers.map((tier) => (
+              <li key={tier.label} className="tier-stamp">
+                <div className="tier-stamp__face" data-tone={'pool' in tier ? 'night' : undefined}>
+                  <p className="serif-label">{tier.label}</p>
+                  <h3 className="tier-stamp__share">{tier.share}</h3>
+                  <p>{tier.text}</p>
+                  {'pool' in tier && tier.pool && (
+                    <div className="tier-stamp__pool">
+                      <p className="serif-label">{tier.pool.mark}</p>
+                      <p>{tier.pool.text}</p>
+                    </div>
+                  )}
+                </div>
               </li>
             ))}
           </ul>
+          <div className="side-by-side side-by-side--top">
+            <Postcard className="receipt">
+              <h3 className="receipt__title">{terms.example.title}</h3>
+              <dl className="receipt__rows">
+                {terms.example.rows.map((row) => (
+                  <div key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd>{row.amount}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="caption">{terms.example.note}</p>
+            </Postcard>
+            <div className="side-by-side__words">
+              <p className="serif-label">{terms.rules.title}</p>
+              <dl className="rule-list">
+                {terms.rules.items.map((rule) => (
+                  <div key={rule.title}>
+                    <dt>{rule.title}</dt>
+                    <dd>{rule.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </div>
-      </Screen>
+      </section>
 
-      <Screen>
-        <div className="faq">
-          <h2 className="title">{creators.faq.title}</h2>
-          <div className="faq__list">
+      <section className="container band" aria-labelledby="people-title">
+        <header className="intro">
+          <p className="serif-label">{creators.people.title}</p>
+          <h2 id="people-title" className="display-2">
+            <Beats text={creators.people.lead} accent={creators.people.accent} />
+          </h2>
+        </header>
+        <div className="guides">
+          {creators.people.items.map((item, index) => (
+            <article key={item.title} className="guide" data-room={cycle[index % cycle.length]}>
+              <span className="postcard__tape" aria-hidden="true" />
+              <h3 className="guide__name">{item.title}</h3>
+              <p className="guide__hook">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="container band" aria-labelledby="faq-title">
+        <Postcard className="faq-card">
+          <p className="serif-label">{creators.faq.label}</p>
+          <h2 id="faq-title" className="display-3">
+            {creators.faq.title}
+          </h2>
+          <div className="faq-card__list">
             {creators.faq.items.map((item) => (
               <details key={item.question} name="creators-faq">
                 <summary>
-                  <h3 className="headline">{item.question}</h3>
+                  <h3>{item.question}</h3>
                   <Icon name="chevron" />
                 </summary>
                 <p>{item.answer}</p>
               </details>
             ))}
           </div>
-        </div>
-      </Screen>
+        </Postcard>
+      </section>
 
-      <Screen id="apply" tone="ink">
-        <div className="split split--top">
-          <div className="prose">
-            <h2 className="title">{closing.title}</h2>
-            <p className="lead">{closing.lead}</p>
-            <ol className="framed-list">
-              {closing.steps.map((step, index) => (
-                <li key={step.title}>
-                  <p className="overline">{numbered(index)}</p>
-                  <h3 className="headline">{step.title}</h3>
-                  <p>{step.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="prose">
-            <CreatorForm />
-            <p className="caption">
-              {creators.form.note} <EmailLink />
-            </p>
-          </div>
+      <ArchPanel id="apply" labelledBy="apply-title">
+        <h2 id="apply-title" className="display-2">
+          <Beats text={closing.title} accent={closing.accent} />
+        </h2>
+        <p className="lead">{closing.lead}</p>
+        <ol className="arch-steps">
+          {closing.steps.map((step, index) => (
+            <li key={step.title}>
+              <span className="arch-steps__number" aria-hidden="true">
+                {index + 1}
+              </span>
+              <span>
+                <strong>{step.title}</strong>
+                {step.text}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <div className="form-card" data-tone="paper">
+          <span className="postcard__tape" aria-hidden="true" />
+          <CreatorForm />
+          <p className="caption">
+            {creators.form.note} <EmailLink />
+          </p>
         </div>
-      </Screen>
+      </ArchPanel>
     </>
   )
 }

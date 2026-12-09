@@ -1,8 +1,8 @@
-import { useId, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
-import { appIsLive, childSafety, cookies, deleteAccount, isPlaceholder, privacy, rooms, site, terms, type Policy, type PolicyBlock, type RoomId } from '../content'
+import { useId, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
+import { appIsLive, childSafety, cookies, deleteAccount, getIt, isPlaceholder, privacy, site, terms, type Policy, type PolicyBlock } from '../content'
 import { navigate, usePathname, type Path } from '../router'
 import { NewsletterForm } from './forms'
-import { Icon, type IconName } from './Icon'
+import { Icon } from './Icon'
 
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { to: Path }
 
@@ -42,104 +42,27 @@ export function EmailButton({ email = site.email, children }: { email?: string; 
   return isPlaceholder(email) ? <span className="placeholder">{email}</span> : <a href={`mailto:${email}`} className="button button--primary">{children}</a>
 }
 
-/** The opening block of an inner page: overline, one `h1`, optional lead, then content. */
-export function Page({ overline, title, lead, children }: { overline: string; title: string; lead?: ReactNode; children?: ReactNode }) {
+/**
+ * The opening of a legal page (light touch of the Postcards design, owner 2026-12-09): an
+ * italic label, one `h1` whose last word is the italic accent, the lead and the status line.
+ */
+export function Page({ overline, title, lead, status, children }: { overline: string; title: string; lead?: ReactNode; status?: string; children?: ReactNode }) {
+  const words = title.split(' ')
+  const accent = words.pop()
   return (
     <div className="page container">
       <header className="page__header">
-        <p className="overline">{overline}</p>
-        <h1 className="hero__tagline">{title}</h1>
+        <p className="serif-label">{overline}</p>
+        <h1 className="display display--legal">
+          {words.length > 0 && `${words.join(' ')} `}
+          <em>{accent}</em>
+        </h1>
         {lead && <p className="lead">{lead}</p>}
+        {status && <p className="page__status">{status}</p>}
       </header>
       {children}
     </div>
   )
-}
-
-/**
- * One calm, near-full-height screen; Home, Mission and Pledge are built from
- * these. `tone` turns it ink, `room` washes it in that Room's tint (the header follows
- * either); `bleed` spans the viewport width; `id` lets a button on the page jump to it.
- */
-export function Screen({ id, tone, room, bleed, children }: { id?: string; tone?: 'ink'; room?: RoomId; bleed?: ReactNode; children: ReactNode }) {
-  return (
-    <section id={id} className="screen" data-tone={room ? 'room' : tone} data-room={room}>
-      <div className="container screen__inner">{children}</div>
-      {bleed}
-    </section>
-  )
-}
-
-/** A titled block inside a page; `id` lets a contents list link to it. */
-export function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
-  return (
-    <section className="section" id={id}>
-      <h2 className="title">{title}</h2>
-      {children}
-    </section>
-  )
-}
-
-/** Bordered card with a heading and short text. */
-export function Card({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <article className="card">
-      <h3 className="headline">{title}</h3>
-      <p>{children}</p>
-    </article>
-  )
-}
-
-/**
- * A card in the app's look (app DESIGN.md: Card, tool cards): a hairline frame, a glyph
- * square, an optional label, a Newsreader title and the text.
- */
-export function AppCard({ glyph, label, title, action, children }: { glyph?: ReactNode; label?: string; title: string; action?: ReactNode; children: ReactNode }) {
-  return (
-    <article className="app-card">
-      {glyph && <div className="app-card__glyph">{glyph}</div>}
-      {label && <p className="overline">{label}</p>}
-      <h3 className="headline">{title}</h3>
-      <p>{children}</p>
-      {action && <div className="app-card__action">{action}</div>}
-    </article>
-  )
-}
-
-/** A number in the glyph square ("01"), for cards that read as a sequence. */
-export function Numeral({ index }: { index: number }) {
-  return <span className="numeral">{String(index + 1).padStart(2, '0')}</span>
-}
-
-/** The four Rooms as small tinted squares, each in its own Room's colours. */
-export function RoomSquares() {
-  return (
-    <ul className="room-squares" aria-label="Rooms">
-      {rooms.map((room) => (
-        <li key={room.id} data-room={room.id} title={room.label}>
-          <Icon name={room.icon} />
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-/** A grid of title-and-text cards from data. */
-export function Cards({ items, row }: { items: { title: string; text: string }[]; row?: boolean }) {
-  return (
-    <CardGrid row={row}>
-      {items.map((item) => (
-        <Card key={item.title} title={item.title}>
-          {item.text}
-        </Card>
-      ))}
-    </CardGrid>
-  )
-}
-
-/** Responsive grid of cards; `row` puts three side by side from tablet width up. */
-export function CardGrid({ row = false, children }: { row?: boolean; children: ReactNode }) {
-  return <div className={row ? 'card-grid card-grid--row' : 'card-grid'}>{children}</div>
 }
 
 // The Honaru mark (Brand Kit v6, `honaru-mark.svg`): two arches, and the lens where they
@@ -235,6 +158,26 @@ export function StoreBadges() {
   )
 }
 
+/** The closing ask on Home and /rooms: a pill per listed store, a quiet line for one still to come. */
+export function StorePills() {
+  return (
+    <div className="store-pills">
+      {site.stores.googlePlay && (
+        <a className="button button--primary button--large" href={site.stores.googlePlay}>
+          {getIt.googlePlay}
+        </a>
+      )}
+      {site.stores.appStore ? (
+        <a className="button button--secondary button--large" href={site.stores.appStore}>
+          {getIt.appStore}
+        </a>
+      ) : (
+        <span className="store-pills__soon">{getIt.iPhoneSoon}</span>
+      )}
+    </div>
+  )
+}
+
 /** Store badges once the app is listed; until then the waitlist form and the launch line. */
 export function GetApp() {
   if (appIsLive) return <StoreBadges />
@@ -242,29 +185,6 @@ export function GetApp() {
     <div className="get-app">
       <NewsletterForm />
       <p className="caption">{site.launch}</p>
-    </div>
-  )
-}
-
-type Ratio = '4:5' | '3:2' | '16:9' | '21:9'
-
-/**
- * An image at its final aspect ratio. Until the file at `src` exists (or with no `src`), an
- * outlined box labelled with what the asset should show stands in, so the real one swaps
- * in without moving the layout; with only an `icon`, the box is the final art. `bleed`
- * drops the frame for edge-to-edge use. Images are decorative (the copy beside them
- * carries the meaning), so `alt` is empty.
- */
-export function Illustration({ label, src, icon, ratio = '4:5', bleed = false }: { label?: string; src?: string; icon?: IconName; ratio?: Ratio; bleed?: boolean }) {
-  const [missing, setMissing] = useState(false)
-  const classes = ['illustration', `illustration--${ratio.replace(':', 'x')}`, bleed && 'illustration--bleed']
-  if (src && !missing) {
-    return <img className={[...classes, 'illustration--image'].filter(Boolean).join(' ')} src={src} alt="" onError={() => setMissing(true)} />
-  }
-  return (
-    <div className={classes.filter(Boolean).join(' ')}>
-      {icon ? <Icon name={icon} /> : <Mark mono className="illustration__mark" />}
-      {label && <span className="caption placeholder">{label}</span>}
     </div>
   )
 }
@@ -319,33 +239,43 @@ function Block({ block }: { block: PolicyBlock }) {
 /** A legal page: contents, then one numbered section per topic, ending with the contact email. */
 export function PolicyPage({ policy }: { policy: Policy }) {
   return (
-    <Page overline="Legal" title={policy.title} lead={policy.lead}>
-      <div className="prose">
-        {policy.status && <p className="caption">{policy.status}</p>}
-        <nav aria-label="Contents">
-          <ol className="contents">
-            {policy.sections.map((section) => (
+    <Page overline="Legal" title={policy.title} lead={policy.lead} status={policy.status}>
+      <div className="policy">
+        <nav className="policy__contents" aria-label="Contents">
+          <span className="postcard__tape" aria-hidden="true" />
+          <p className="policy__contents-title">Contents</p>
+          <ol>
+            {policy.sections.map((section, index) => (
               <li key={section.id}>
+                <span className="policy__number" aria-hidden="true">
+                  {index + 1}
+                </span>
                 <a href={`#${section.id}`}>{section.title}</a>
               </li>
             ))}
           </ol>
         </nav>
+        <div className="policy__body">
+          {policy.sections.map((section, index) => (
+            <section key={section.id} id={section.id} className="policy__section" aria-labelledby={`${section.id}-title`}>
+              <h2 id={`${section.id}-title`} className="policy__title">
+                <span className="policy__number">{index + 1}</span> {section.title}
+              </h2>
+              {/* The summary reads as one panel; the detail stays plain. */}
+              <div className={section.id === 'the-short-version' ? 'prose policy__panel' : 'prose'}>
+                {section.blocks.map((block, i) => (
+                  <Block key={i} block={block} />
+                ))}
+                {section.id === 'contact-us' && (
+                  <p>
+                    <EmailLink email={policy.contactEmail} />
+                  </p>
+                )}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
-      {policy.sections.map((section, index) => (
-        <Section key={section.id} id={section.id} title={`${index + 1}. ${section.title}`}>
-          <div className="prose">
-            {section.blocks.map((block, i) => (
-              <Block key={i} block={block} />
-            ))}
-            {section.id === 'contact-us' && (
-              <p>
-                <EmailLink email={policy.contactEmail} />
-              </p>
-            )}
-          </div>
-        </Section>
-      ))}
     </Page>
   )
 }
