@@ -86,7 +86,8 @@ value except `public/favicon.png` (the kit's mark rendered as is, 192px, transpa
 | `--purple` | `#4A3A8C` | Honaru Purple: the logo's left arch, and its overlap on ink; not interface (owner, 2026-12-09) |
 | `--purple-light` | `#A794E8` | Purple on ink (Purple itself is 2.0:1 there); the logo's right arch on ink |
 | `--purple-glow` | `#C3B5F1` | The logo's right arch on ground; text selection on ground; never text |
-| `--purple-night` | `#2F2560` | Night: the accent on ground (buttons, links, focus, italic accent words; 12.7:1), the Night panels, the logo's overlap on ground |
+| `--purple-night` | `#2F2560` | Night: the accent on ground (buttons, links, focus, italic accent words; 12.7:1), the Night panels |
+| `--purple-deep` | `#211A43` | The logo's overlap on ground, and nothing else (owner, 2026-12-26) |
 | `--paper` | `#FFFFFF` | Postcards, stamps, how-to cards and the paper screens |
 
 Primary buttons are Night with ground text on ground and paper, and Purple Light with ink
@@ -125,7 +126,7 @@ mean "premium".
 | Purple on ground | 8.7:1 |
 | Purple Light on ink | 6.9:1 |
 | Purple on ink | 2.0, so never there |
-| Night on ground | 12.7:1 (the logo's overlap; never interface) |
+| Night on ground | 12.7:1 |
 | Purple Glow on ground | 1.8, so a fill only; ink on it 9.7:1 |
 | Accent text on its tint | Rose 7.5, Marigold 7.6, Myosotis 7.9, Sage 7.6 |
 | Accent text on ground | 8.5-9.0 |
@@ -155,7 +156,7 @@ mean "premium".
 ### Logo, icons, imagery
 
 - Logo (Brand Kit v6): two arches, Purple on the left and Purple Glow on the right, with
-  Night where they overlap; on ink, Ground and Purple Light with a Purple overlap. There is
+  deep purple (`--purple-deep`) where they overlap; on ink, Ground and Purple Light with a Purple overlap. There is
   one logo: Room colours never go in it, and the `/rooms` screens keep the ground set.
   In one colour (`Mark mono`, the placeholder art) the overlap becomes a thin gap so both
   arches still read. Never stretch, tilt, recolour or swap the arches, and keep clear

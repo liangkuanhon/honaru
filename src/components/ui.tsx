@@ -66,7 +66,7 @@ export function Page({ overline, title, lead, status, children }: { overline: st
 }
 
 // The Honaru mark (Brand Kit v6, `honaru-mark.svg`): two arches, and the lens where they
-// overlap (the right arch clipped to the left). The overlap is Night on ground and Purple on
+// overlap (the right arch clipped to the left). The overlap is deep purple on ground and Purple on
 // ink, never a Room colour: there is one logo.
 const ARCH_LEFT = 'M291.875 850 A20 20 0 0 1 271.875 830 V408.75 A178.75 178.75 0 0 1 629.375 408.75 V830 A20 20 0 0 1 609.375 850 Z'
 const ARCH_RIGHT = 'M470.625 850 A20 20 0 0 1 450.625 830 V498.125 A178.75 178.75 0 0 1 808.125 498.125 V830 A20 20 0 0 1 788.125 850 Z'

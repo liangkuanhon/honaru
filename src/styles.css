@@ -35,7 +35,8 @@
   --purple: #4a3a8c;
   --purple-light: #a794e8;
   --purple-glow: #c3b5f1; /* the logo's right arch and text selection on ground (ink on it 9.7:1); never text */
-  --purple-night: #2f2560; /* the accent on ground (12.7:1) and the logo's overlap; Purple Light (6.9:1 on ink) on ink */
+  --purple-night: #2f2560; /* the accent on ground (12.7:1); Purple Light (6.9:1 on ink) on ink */
+  --purple-deep: #211a43; /* the logo's overlap on ground, only there (owner, 2026-12-26) */
   --paper: #ffffff; /* postcards, stamps and the paper screens (owner-approved design, 2026-12-09) */
   /* Room colours. The accent is a fill or frame only, never text; text is 7.5:1+ on its tint. */
   --rose: #f0a7b8;
@@ -66,7 +67,7 @@
   /* The logo's arches and the lens where they overlap. Never a Room colour: there is one logo. */
   --mark-left: var(--purple);
   --mark-right: var(--purple-glow);
-  --mark-overlap: var(--purple-night);
+  --mark-overlap: var(--purple-deep);
 
   --header-height: 72px; /* the bar from 640px up; phones stack it taller (below) */
 
@@ -106,7 +107,7 @@
   --line: color-mix(in srgb, var(--fg) 12%, transparent);
   --mark-left: var(--purple);
   --mark-right: var(--purple-glow);
-  --mark-overlap: var(--purple-night);
+  --mark-overlap: var(--purple-deep);
 
   color: var(--fg);
 
