@@ -17,7 +17,7 @@ export const site = {
     { name: "YouTube", icon: "youtube", url: "https://www.youtube.com/@honaruapp" },
   ] satisfies { name: string; icon: IconName; url: string }[],
   stores: {
-    appStore: null as string | null,
+    appStore: "https://apps.apple.com/app/id6852718424" as string | null,
     googlePlay: "https://play.google.com/store/apps/details?id=com.honaru.app" as string | null,
   },
 }
@@ -69,9 +69,9 @@ export const rooms: {
     stamps: [
       { name: "Question of the day", hook: "Answer tonight. Read theirs at midnight." },
       { name: "Countdowns", hook: "Every sleep until the next hello, counted." },
-      { name: "Wishes", hook: "Someday, written down. Ticked off together." },
-      { name: "Schedule", hook: "Spot the gap where you're both free." },
-      { name: "Our plant", hook: "Keep something alive together. One drop a day." },
+      { name: "Date jar", hook: "Shake the jar. Tonight's plan falls out." },
+      { name: "How well do you know me", hook: "Five questions about you. How many do they get?" },
+      { name: "Our plant", hook: "A letter a day. Sealed until it blooms." },
       { name: "Truth or dare", hook: "Confess in a voice note. Dare on camera." },
       { name: "Lists", hook: "One list. Two people. Nothing forgotten." },
       { name: "Spin the wheel", hook: "Where to eat? Let fate pick." },
@@ -96,26 +96,35 @@ export const rooms: {
         ],
       },
       {
-        name: "Wishes",
-        hook: "Someday, written down. Ticked off together.",
+        name: "Date jar",
+        hook: "Shake the jar. Tonight's plan falls out.",
         steps: [
-          "Type a wish and press return. Add the next one straight away.",
-          "Call it a place, a thing or something else.",
-          "When it comes true, either of you ticks it off. Done wishes keep their own list.",
+          "Drop date ideas into the jar whenever they come to you.",
+          "Draw one at random. Pick a day, or put it back for another time.",
+          "The day after, each of you can keep a photo and a line to remember it by.",
         ],
       },
       {
         name: "Our plant",
-        hook: "Keep something alive together. One drop a day.",
+        hook: "A letter a day. Sealed until it blooms.",
         steps: [
-          "Plant a seed. What it grows into is a surprise until it flowers.",
-          "Either of you waters it once a day.",
-          "A year of watered days and it bears fruit, then joins your shelf. Forget it for two weeks and it wilts.",
+          "Plant a seed and choose how long it grows: a month, a season or a year.",
+          "Write a letter. The first one each day waters the plant, so you take turns.",
+          "The day it blooms, every letter opens.",
         ],
-        note: "Miss three days in a row and you lose a day of growth.",
+        note: "Go 14 days without a letter and it wilts, letters and all.",
+      },
+      {
+        name: "How well do you know me",
+        hook: "Five questions about you. How many do they get?",
+        steps: [
+          "Pick five questions about yourself, or write your own, and mark the right answers.",
+          "Your person guesses each one, once.",
+          "See what they got right. The score carries on from round to round.",
+        ],
       },
     ],
-    also: "Also here: Schedule, Lists, Spin the wheel, Truth or dare.",
+    also: "Also here: Lists, Spin the wheel, Truth or dare.",
   },
   {
     id: "family",
@@ -126,22 +135,22 @@ export const rooms: {
     title: "A living room for the family.",
     lead: "For the ones who raised you and the ones you're raising, across every time zone.",
     stamps: [
-      { name: "Family stories", hook: "Grandpa's stories, in his own voice. For keeps." },
+      { name: "Whose turn", hook: "The bins have a rota now. Nobody can forget." },
       { name: "Family recipes", hook: "Grandma's secrets, finally written down." },
-      { name: "Family quiz", hook: "Think you know Mum? Prove it." },
-      { name: "Schedule", hook: "Grandpa to the grandkids, one shared week." },
+      { name: "Marble jars", hook: "Catch each other being kind. Fill the jar." },
+      { name: "Daily knot", hook: "One puzzle a day. The same one for everyone." },
       { name: "Lists", hook: "The holiday shop, sorted before anyone asks." },
       { name: "Spin the wheel", hook: "Whose turn to host? The wheel decides." },
       { name: "Truth or dare", hook: "Family secrets, gently." },
     ],
     guides: [
       {
-        name: "Family stories",
-        hook: "Grandpa's stories, in his own voice. For keeps.",
+        name: "Whose turn",
+        hook: "The bins have a rota now. Nobody can forget.",
         steps: [
-          "Each week brings one prompt, like How did you meet the love of your life?",
-          "Tap the microphone and tell it out loud, or write it if you'd rather.",
-          "It lands in the chat and in the Story book, week after week, for the grandchildren to play back.",
+          "Add the jobs at home, like the dishes or feeding the pet.",
+          "Tap Done and it's the next person's turn.",
+          "Away for a bit? Your turns are skipped until you're back.",
         ],
       },
       {
@@ -154,16 +163,16 @@ export const rooms: {
         ],
       },
       {
-        name: "Family quiz",
-        hook: "Think you know Mum? Prove it.",
+        name: "Marble jars",
+        hook: "Catch each other being kind. Fill the jar.",
         steps: [
-          "Make a quiz about yourself: up to ten questions, with your answers.",
-          "Everyone else guesses each one, once.",
-          "Mark the guesses right or wrong, then reveal the scores. Exact answers are ticked for you.",
+          "Name a prize and choose how many marbles fill a jar.",
+          "Drop a marble in someone's jar when they help out or make you laugh, never in your own.",
+          "The first full jar wins. The prize is yours to sort out.",
         ],
       },
     ],
-    also: "Also here: Schedule, Lists, Spin the wheel, Truth or dare.",
+    also: "Also here: Daily knot, Lists, Spin the wheel, Truth or dare.",
   },
   {
     id: "friends",
@@ -175,8 +184,8 @@ export const rooms: {
     lead: "The group chat where plans actually happen, with the games that make it yours.",
     stamps: [
       { name: "Most likely to", hook: "Secret votes. Public titles." },
-      { name: "Would you rather", hook: "One impossible choice a day." },
-      { name: "Schedule", hook: "Find the night. Skip the poll." },
+      { name: "Daily knot", hook: "One puzzle a day. The same one for everyone." },
+      { name: "Verdicts", hook: "Rate it first. Then see what they thought." },
       { name: "Expenses", hook: "Settle up without the awkward ask." },
       { name: "Spin the wheel", hook: "Nobody argues with a wheel." },
       { name: "Lists", hook: "Camping kit, quiz team, sorted." },
@@ -193,23 +202,23 @@ export const rooms: {
         ],
       },
       {
-        name: "Would you rather",
-        hook: "One impossible choice a day.",
+        name: "Daily knot",
+        hook: "One puzzle a day. The same one for everyone.",
         steps: [
-          "A new pair every day: fly, or turn invisible?",
-          "Pick a side. Change your mind until the day ends.",
-          "Only after you pick do you see the split and who chose what.",
+          "A new puzzle each day: a word, a Sudoku, a chess problem and more.",
+          "Everyone in the Room gets the same one, with 30 minutes on the clock.",
+          "Leave and the clock stops. The puzzle ends with the day.",
         ],
+        note: "Also in the Marigold Room.",
       },
       {
-        name: "Schedule",
-        hook: "Find the night. Skip the poll.",
+        name: "Verdicts",
+        hook: "Rate it first. Then see what they thought.",
         steps: [
-          "Everyone adds their own plans for today and the six days after.",
-          "See each person's day as a lane, with a line for right now.",
-          "Honaru shows when you're all free. Friday it is.",
+          "Add a place, a film or a show and give it your stars.",
+          "Everyone else rates it before they can see the score.",
+          "The best rise to the top, with a top pick for the group.",
         ],
-        note: "Also in the Rose and Marigold Rooms.",
       },
     ],
     also: "Also here: Expenses, Lists, Spin the wheel, Truth or dare.",
@@ -382,7 +391,7 @@ export const roomsPage = {
     accent: "Private by default.",
     items: [
       { title: "Nobody peeks early.", text: "Answers, votes and spins are kept on our side until the reveal, so nothing can be seen or rigged before it's time." },
-      { title: "What you make is yours.", text: "Only you edit your answers, dates and wishes. Shared things like lists, wheels, plans and recipes belong to the whole Room." },
+      { title: "What you make is yours.", text: "Only you edit your answers, countdowns and date ideas. Shared things like lists, wheels, plans and recipes belong to the whole Room." },
       { title: "Leave? It leaves with you.", text: "What you posted goes when you go. Expenses stay, so nobody's balance changes behind their back." },
       { title: "Never ours to sell.", text: "We never sell your conversations or personal data. Sharing your location is opt-in, always." },
     ],
@@ -721,7 +730,7 @@ export const publisher = {
   email: "support@honaru.com",
 }
 
-const legalStatus = "Last updated 9 November 2026."
+const legalStatus = "Last updated 29 December 2026."
 
 /**
  * /privacy: the policy for the app and this website, for the App Store and Google Play,
@@ -781,9 +790,9 @@ export const privacy: Policy = {
         {
           list: [
             { term: "You", text: "What you enter, record, upload or send, in the app or by email." },
-            { term: "Your sign-in provider", text: "Google, or Apple where we offer it, confirms who you are and gives us your name and email address." },
-            { term: "Other members", text: "People in your Rooms can add content that's about you, such as a photo of you, an expense you share or a Schedule entry." },
-            { term: "Your device", text: "With your permission, your location, camera, microphone and chosen photos. Technical details are sent automatically when the app connects." },
+            { term: "Your sign-in provider", text: "Google or Apple confirms who you are and gives us your name and email address. Apple lets you hide your real address and we then get the relay address it makes for you." },
+            { term: "Other members", text: "People in your Rooms can add content that's about you, such as a photo of you, an expense you share or a turn on a list. People can also invite you by your username, or report or block you." },
+            { term: "Your device", text: "With your permission, your location, camera, microphone, chosen photos and the token that lets us send you notifications. Your time zone, language and technical details are sent automatically when the app connects." },
             { term: "Stores and RevenueCat", text: "If you subscribe, Apple or Google and RevenueCat tell us about your purchase, its renewal and its end." },
           ],
         },
@@ -797,45 +806,53 @@ export const privacy: Policy = {
         { heading: "Account and profile" },
         {
           list: [
-            { term: "Name and email address", text: "From your sign-in provider, used to create your account and to reach you. Required. You can change your name; your email address stays as your provider gave it. Your name is visible in your Rooms. Your email address isn't. We never see or store a password." },
-            { term: "Date of birth", text: "You enter it when you set up your profile. We use it to check you're old enough to use Honaru. Required. No one else using Honaru can see it." },
-            { term: "Profile picture", text: "Optional. The people in your Rooms can see it." },
-            { term: "Internal account ID", text: "A random ID we create. It links your data across the service and is shared with RevenueCat if you subscribe." },
-            { term: "Plan status", text: "Whether you're on the free plan or Honaru Purple and when Purple ends. The people in your Rooms can see if you're on Purple." },
+            { term: "Name and email address", text: "From your sign-in provider, used to create your account and to reach you. Required. You can change your name; your email address stays as your provider gave it. People in your Rooms can see your name, and so can people who find you by username or exchange an invite with you. None of them can see your email address. We never see or store a password." },
+            { term: "Username", text: "You pick one when you set up your profile and can change it. People in your Rooms can see it and others can use it to invite you. A username you give up is held for 30 days before anyone else can take it." },
+            { term: "Date of birth", text: "You enter it when you set up your profile and can correct it later. We use it to check you're old enough to use Honaru and to choose a safer invite setting if you're under 18. Required. No one else using Honaru can see it." },
+            { term: "Profile picture", text: "Optional, as is a picture frame. The people in your Rooms can see them." },
+            { term: "Internal account ID", text: "A random ID we create. It links your data across the service. The app shares it with RevenueCat when you sign in, whether or not you subscribe, so a purchase reaches the right account." },
+            { term: "Plan status", text: "Whether you're on the free plan, Honaru Purple or Purple+ and when a paid plan ends. The people in your Rooms can see your plan." },
+            { term: "Last seen and online status", text: "When you last used Honaru and whether you're online. The people in your Rooms can see it. You can hide it in your profile, but members on Purple+ still see it." },
+            { term: "Time zone and language", text: "From your device and app settings, used to send reminders at the right time and in your language." },
+            { term: "Invites and your choices", text: "Room invites you send and receive, who can invite you, people you've blocked and your notification settings." },
+            { term: "Creator code", text: "If you enter one: the code, the creator it supports and when it ends." },
           ],
         },
         { heading: "Room content" },
         { text: "Room content is optional, but it's the reason Honaru exists. It's stored so your Room can see it across devices." },
         {
           list: [
-            { term: "Room details", text: "The Room's name, type and picture, who's in it, who owns it, when each person joined and pinned messages." },
-            { term: "Messages", text: "Text, photos, videos, voice notes and reactions, plus who sent them and when. It includes messages forwarded within Honaru and trip summary cards." },
-            { term: "Vault", text: "Daily photos and notes, with who added them and the date." },
-            { term: "Schedule", text: "Entries with a day, times and title." },
-            { term: "Couple Room tools", text: "Countdowns, wishes and answers to the question of the day." },
-            { term: "Travel Room tools", text: "Itinerary items with a day, time, title and place and expenses with a title, amount, currency, who paid and who shared the cost." },
+            { term: "Room details", text: "The Room's name, type, picture and tier, who's in it, who owns it, when each person joined or left, pinned messages and, in a Couple Room, the day you got together if you add it." },
+            { term: "Messages", text: "Text, photos, videos, voice notes, stickers and reactions, plus who sent them, when and whether a text was edited. It includes messages forwarded within Honaru and cards posted by a Room's tools." },
+            { term: "Vault", text: "Photos and captions, with who added them and the date, likes, comments, reactions to comments and the Room's photo streak." },
+            { term: "Plans and lists", text: "Itineraries with their days, times, titles and places, countdowns, date ideas and memories, lists and whose turn it is." },
+            { term: "Expenses", text: "Titles, amounts, currencies, dates, who paid and who shared the cost, budgets, payments between members, receipts and payment screenshots you add and a history of changes." },
+            { term: "Games, questions and keepsakes", text: "Your answers, votes, guesses, ratings, scores and spins, letters, recipes, praise given to family members and similar entries in a Room's tools. It includes any photo, video or voice note you add to them." },
+            { term: "Thinking of you", text: "When you last sent one to a Room from a widget and when you last saw one." },
           ],
         },
         { heading: "Purchases and support" },
         {
           list: [
-            { term: "Purchase data", text: "If you buy Honaru Purple: what you bought, event types such as renewal or expiry and when they happened. Apple or Google takes your payment. We never see your card or bank details." },
-            { term: "Support data", text: "What you tell us when you email us, your email address and what we do to help. It includes any report you send us about content or another person." },
+            { term: "Purchase data", text: "If you buy Honaru Purple or Purple+: what you bought, its price, event types such as renewal, refund or expiry and when they happened. Apple or Google takes your payment. We never see your card or bank details." },
+            { term: "Support data", text: "What you tell us when you email us, your email address and what we do to help." },
+            { term: "Reports", text: "When someone reports a person, message, photo, comment or invite in the app: who reported whom, the reason, any note and what it's about. We keep a copy of a reported message's text, so it can be reviewed even if it's edited or deleted." },
+            { term: "Creators Program", text: "If you're a creator: your name, email address, code, number of paying supporters, earnings and payouts and the bank details you give us to be paid. If you use a creator's code, we record which of your payments earned them a share. Creators see totals, never who you are." },
           ],
         },
         { heading: "From your device, if you choose" },
         {
           list: [
             { term: "Location", text: "Only if you turn on location sharing in a Room. See \"Location\"." },
-            { term: "Photos, videos and recordings", text: "Only the ones you pick or capture. We remove location details from photos when the app prepares them. Videos may keep details your camera added." },
+            { term: "Photos, videos and recordings", text: "Only the ones you pick or capture are uploaded. Location and other hidden details are removed from photos and videos on your device before they're sent." },
           ],
         },
         { heading: "Created as you use the service" },
         {
           list: [
-            { term: "Technical data", text: "Our servers record requests and errors, which can include your IP address, your internal account ID, the names of stored files and timing. We use this to keep the service running and secure." },
-            { term: "Widget data (Android)", text: "If you add a Honaru widget: a Firebase Cloud Messaging device token, your device type and the Room it shows. It's used only to refresh the widget." },
-            { term: "Data stored on your device", text: "The app keeps a copy of your Rooms, your profile and your sign-in session on your device so it works quickly and offline. Widgets store thumbnails and Room names on your device too." },
+            { term: "Technical data", text: "Our servers record requests and errors, which can include your IP address, your internal account ID, the names of stored files and timing. We also count requests, uploads and other actions to enforce limits. We use this to keep the service running and secure." },
+            { term: "Notification and widget data", text: "A device token from Google or Apple, your device type, the Room each widget shows and the keys that protect notifications and widgets. We use these to send notifications, let you reply from one and refresh widgets." },
+            { term: "Data stored on your device", text: "The app keeps a copy of your Rooms, your profile, your sign-in session, half-typed messages and the photos, videos and voice notes you've viewed, so it works quickly and offline. Widgets store photos, Room names and pictures on your device too. You can clear saved media under Profile, then Storage on this phone. On iPhone, saved media may be included in your device's own backups." },
           ],
         },
         { heading: "Data we don't ask for" },
@@ -849,12 +866,28 @@ export const privacy: Policy = {
         { text: "Honaru asks for a permission when you first use the feature that needs it. You can change your mind in your device settings at any time." },
         {
           list: [
-            { term: "Camera", text: "To take a photo or record a video for a Room, the Vault or a picture. Without it, you can still pick from your library." },
+            { term: "Camera", text: "To take a photo or record a video for a Room, the Vault, a tool or a picture. Without it, you can still pick from your library." },
             { term: "Microphone", text: "To record voice notes and sound for videos. Without it, you can't record them." },
-            { term: "Photos", text: "To pick the photos and videos you want to share. Honaru can't post from your library unless you choose to." },
+            { term: "Photos", text: "To show your library in Honaru's own gallery, so you can pick what to share, and to save a Rewind video you make. The gallery is shown on your device only. Nothing is uploaded until you choose it. You can allow only some photos, or use your phone's own picker instead." },
             { term: "Location (while using the app)", text: "To show you to your people on a Room's map if you turn sharing on. Without it, the rest of Honaru works. We never ask for background location." },
+            { term: "Notifications", text: "To tell you about messages, people joining, invites and reminders. Without it, the rest of Honaru works. See \"Notifications\"." },
             { term: "Internet", text: "To send and sync your Rooms." },
-            { term: "Silent widget updates (Android)", text: "Honaru doesn't show push notifications. If you add a widget, a silent message containing only a Room ID tells it to fetch the newest photo from that Room and it also refreshes about every six hours. It holds no message text, names or images." },
+            { term: "Silent widget updates", text: "If you add a widget, a silent message tells it that a Room has something new. Google or Apple can see the Room's internal ID in it, but no message text, names or images. The widget also checks for changes about every six hours." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "notifications",
+      title: "Notifications",
+      blocks: [
+        { text: "Notifications are optional. You choose what you get for each Room and can turn them all off in your device settings." },
+        {
+          list: [
+            { term: "What we send", text: "New messages, people joining a Room, invites, a morning reminder about your Room's tools, a reminder when a photo streak is about to end and a note when your Room's plant blooms." },
+            { term: "What they show", text: "Names, Room names and a preview of the message can appear on your lock screen. Your device settings control that." },
+            { term: "What Google and Apple can see", text: "Google delivers notifications on Android and Apple on iPhone. We encrypt the preview for your device first, so they can't read it. They receive your device token and technical details needed for delivery. An out-of-date version of the app may not support this encryption, so keep it updated." },
+            { term: "When it stops", text: "Signing out removes your device from our list. Deleting your account does too." },
           ],
         },
       ],
@@ -867,11 +900,11 @@ export const privacy: Policy = {
         {
           list: [
             { term: "Your choice, per Room", text: "Sharing is off by default. You turn it on separately for each Room and your device asks for permission first." },
-            { term: "Only while the app is open", text: "If you share in at least one Room, the app reads your position while its Home screen is on show and saves it when you've moved about 200 metres or when the last save is 30 minutes old. Honaru doesn't read your location in the background." },
+            { term: "Only while the app is open", text: "If you share in at least one Room, the app reads your position while its Home screen is on show and saves it when you've moved about 100 metres or when the last save is 30 minutes old. Honaru doesn't read your location in the background." },
             { term: "What we store", text: "The latest coordinates your device gives us, which can be precise and the time. Each new position replaces the last, so we keep no history. There's one saved position for your whole account, not one per Room." },
-            { term: "Who can see it", text: "The people in the Rooms where your sharing is on and only those Rooms. Your pin shows your last saved position, which may be out of date." },
+            { term: "Who can see it", text: "The people in the Rooms where your sharing is on and only those Rooms. Your pin shows your last saved position, which may be out of date. Members on Purple+ also see when it was saved. Blocking someone doesn't hide your pin from them, so turn sharing off in any Room you share with them." },
             { term: "Google Maps", text: "The map on Home comes from Google Maps. Your device asks Google for the map area on show, so Google receives your IP address and that area, under Google's own policies." },
-            { term: "When it's deleted", text: "When you turn sharing off in your last sharing Room, or when you delete your account. Leaving a Room or uninstalling the app doesn't delete it. To remove it, turn sharing off in every Room first." },
+            { term: "When it's deleted", text: "When you turn sharing off in your last sharing Room, leave or are removed from it, or delete your account. Uninstalling the app doesn't delete it. To remove it, turn sharing off in every Room first." },
           ],
         },
       ],
@@ -883,11 +916,12 @@ export const privacy: Policy = {
         { text: "We use your data for these purposes and no others, unless we ask you first or the law allows it." },
         {
           list: [
-            { term: "To run the service", text: "Sign you in, keep your account, deliver what you share, sync your Rooms across devices, show your people what's been shared and refresh widgets." },
-            { term: "To check age", text: "Use your date of birth to confirm you meet our minimum age." },
+            { term: "To run the service", text: "Sign you in, keep your account, deliver what you share, sync your Rooms across devices, show your people what's been shared, deliver invites, send notifications and refresh widgets." },
+            { term: "To check age", text: "Use your date of birth to confirm you meet our minimum age and to limit who can invite you if you're under 18." },
             { term: "To process purchases", text: "Confirm your subscription, apply its benefits to your Rooms and answer questions about it." },
+            { term: "To pay creators", text: "Work out what a creator has earned from supporters who use their code and pay them." },
             { term: "To fix what's broken", text: "Read server logs to find errors and keep the service reliable." },
-            { term: "To keep everyone safe", text: "Prevent abuse, protect accounts, review reports, enforce our Terms of Use and protect people from harm." },
+            { term: "To keep everyone safe", text: "Prevent spam and abuse, enforce limits, protect accounts, review reports, enforce our Terms of Use and protect people from harm." },
             { term: "To talk to you", text: "Answer your emails and tell you about significant changes to the service or this policy." },
             { term: "To meet the law", text: "Keep required records, answer lawful requests and establish, exercise or defend legal claims." },
           ],
@@ -917,10 +951,14 @@ export const privacy: Policy = {
         { text: "Honaru is built for sharing with your people, not with anyone else." },
         {
           list: [
-            { term: "The people in your Rooms", text: "Everyone in a Room can see its content, its members, their names and pictures and whether they're on Honaru Purple. That includes people who join later, who can see what was shared before they arrived. Answers to the question of the day stay private to you until the day's reveal." },
+            { term: "The people in your Rooms", text: "Everyone in a Room can see its content, its members, their names, usernames, pictures and plans and when they were last seen, unless they hide it. That includes people who join later, who can see what was shared before they arrived. Some answers, votes and letters stay hidden until the tool reveals them. Payment screenshots are shown only to the two people in the payment." },
+            { term: "Members on Purple+", text: "They can see your last seen and online status even if you hide it and when your shared location was saved." },
+            { term: "People who know your username", text: "Someone who types your exact username can see your name and invite you, unless you limit invites to people you share a Room with, or to no one. Nobody can browse or search for people. If you're under 18, only people you share a Room with can invite you unless you change it." },
+            { term: "People you invite", text: "They see your name, your username and the Room's name and type, but not your picture." },
+            { term: "People you block", text: "Blocking hides that person from you. It doesn't remove them from a Room or hide you from them. They still see what you share there, including your location if it's on. To stop that, leave the Room or ask its owner to remove them." },
             { term: "Anyone with an invite link", text: "A signed-in person who opens a Room's invite link sees its name, type and number of members, but not who's in it, before choosing to join. If you share a link, the Room's name goes with it." },
             { term: "Not your email or date of birth", text: "No one else using Honaru can see these." },
-            { term: "Us", text: "We don't read your Room content as a matter of routine and nothing scans it automatically. Because it isn't end-to-end encrypted, we can technically access it. We do so only when needed to investigate a report, fix a problem you've raised, or meet a legal duty." },
+            { term: "Us", text: "We don't read your Room content as a matter of routine and nothing scans your messages, photos, videos or recordings automatically. Because Room content isn't end-to-end encrypted, we can technically access it. We do so only when needed to investigate a report, fix a problem you've raised, or meet a legal duty." },
           ],
         },
         { text: "Other members can copy what you share, for example by forwarding a message, saving a file or taking a screenshot. Only share what you're comfortable with them keeping." },
@@ -945,8 +983,10 @@ export const privacy: Policy = {
       blocks: [
         {
           list: [
-            { term: "No profiling", text: "We don't build profiles of you or make automated decisions with legal or similarly significant effects. The only automatic checks are your age at sign-up and the limits tied to your plan or your Room's tier." },
-            { term: "No marketing without your say", text: "We send only messages about the service, such as replies and notice of significant changes. If we ever offer news by email, it will be only if you've signed up and you can unsubscribe at any time." },
+            { term: "No profiling", text: "We don't build profiles of you or make automated decisions with legal or similarly significant effects." },
+            { term: "Automatic checks", text: "We check your age, the limits of your plan and your Room's tier and how often you do things, to stop floods and spam. Usernames are checked against a list of blocked words, as are your name and Room name when you invite someone you don't share a Room with. If three people block you or report your invites within 30 days, you can't invite strangers for 30 days. We may pause uploads from new accounts if there's an unusual surge. Email us if you think a check got it wrong." },
+            { term: "Inactive members", text: "If you don't use Honaru for 45 days, you're automatically removed from your Rooms. See \"How long we keep data\"." },
+            { term: "No marketing without your say", text: "We send only messages about the service, such as notifications and reminders you can turn off, replies and notice of significant changes. If we ever offer news by email, it will be only if you've signed up and you can unsubscribe at any time." },
           ],
         },
       ],
@@ -958,12 +998,12 @@ export const privacy: Policy = {
         { text: "These companies help us run Honaru and receive only what they need to do so. We choose them and require, through their terms, the same or equal protection of your data as this policy describes. They operate internationally and follow their own privacy policies for what they control themselves." },
         {
           list: [
-            { term: "Supabase", text: "Database, sign-in and server functions. Holds your account data, Room text and tools, location, plan status and widget tokens." },
-            { term: "Cloudflare", text: "Stores your photos, videos, voice notes and pictures (Cloudflare R2) and hosts this website." },
-            { term: "Google", text: "Google Sign-In receives your sign-in. Google Maps provides the map on Home. Firebase Cloud Messaging delivers silent widget updates to Android." },
-            { term: "Apple", text: "Sign in with Apple, where we offer it and App Store billing." },
+            { term: "Supabase", text: "Database, sign-in, live updates and server functions. Holds your account data, Room text and tools, location, plan status, reports, creator records and notification and widget tokens." },
+            { term: "Cloudflare", text: "Stores your photos, videos, voice notes and pictures (Cloudflare R2) and hosts this website. Most requests between the app and our database also pass through Cloudflare, which checks them and limits abuse using your IP address or a scrambled form of your email address." },
+            { term: "Google", text: "Google Sign-In receives your sign-in. Google Maps provides the map on Home. Firebase Cloud Messaging delivers notifications and widget updates to Android." },
+            { term: "Apple", text: "Sign in with Apple, App Store billing and the Apple Push Notification service, which delivers notifications and widget updates to iPhone. If you sign in with Apple, we keep a token from Apple so we can end that link when you delete your account." },
             { term: "Google Play", text: "Billing for Android purchases." },
-            { term: "RevenueCat", text: "Keeps track of subscriptions. Receives your internal account ID, your purchases and device details its software collects." },
+            { term: "RevenueCat", text: "Keeps track of subscriptions. Receives your internal account ID and device details its software collects when you sign in and your purchases if you make any." },
             { term: "Professional advisers", text: "Lawyers, accountants and similar advisers, where we need their help, under a duty of confidentiality." },
           ],
         },
@@ -981,7 +1021,7 @@ export const privacy: Policy = {
       id: "where-its-stored",
       title: "Where your data is stored",
       blocks: [
-        { text: "Your account data and Room text are stored with Supabase. Your photos, videos and voice notes are stored with Cloudflare, in the region Cloudflare chooses." },
+        { text: "Your account data and Room text are stored with Supabase. Your photos, videos and voice notes are stored with Cloudflare, in the region Cloudflare chooses. Requests from the app pass through Cloudflare's network on their way to Supabase." },
         { text: "This means your data may be stored and processed outside Singapore, as may data handed to our other providers. By using the service you consent to this. Whenever your data leaves Singapore, we take steps to make sure it's protected to a standard comparable to the PDPA, through the terms we have with these providers. Email us if you'd like to know more." },
       ],
     },
@@ -989,20 +1029,23 @@ export const privacy: Policy = {
       id: "how-long-we-keep-data",
       title: "How long we keep data",
       blocks: [
-        { text: "We keep your data only as long as we need it for the reasons in this policy, or as long as the law requires. When we no longer need it, we delete it or make it anonymous. We don't close accounts for inactivity, so your data stays until you remove it." },
+        { text: "We keep your data only as long as we need it for the reasons in this policy, or as long as the law requires. When we no longer need it, we delete it or make it anonymous. We don't close accounts for inactivity, but we do remove inactive members from Rooms, as set out below." },
         {
           list: [
             { term: "Account and profile", text: "Until you delete your account." },
-            { term: "Messages, tools and today's Vault", text: "Until you delete them, leave the Room, or delete your account. You can delete your own messages at any time." },
-            { term: "Past Vault and Schedule entries", text: "Once a day has passed, you can't delete its Vault photos, Vault notes or Schedule entries one by one. To remove them, leave the Room or delete your account." },
-            { term: "Expenses", text: "Kept for the life of the Room so balances stay right, even after you leave or delete your account. They go when the Room's last member leaves." },
-            { term: "Location", text: "The latest position only, until you stop sharing in every Room or delete your account." },
-            { term: "Files you delete", text: "Queued as you delete them and removed from storage by a job that runs every hour." },
-            { term: "Invite links", text: "Each one expires at the end of Sunday, Singapore time. Expired links are removed every week." },
-            { term: "Sync and purchase event records", text: "Records used to sync deletions across devices and to process subscription events are removed after 30 days." },
+            { term: "Messages, Vault and tools", text: "Until you delete them, leave or are removed from the Room by its owner, or delete your account. You can delete your own messages, Vault photos and comments at any time while you're in the Room. Things that belong to the whole Room, such as a list you started, stay without your name." },
+            { term: "If you're inactive for 45 days", text: "You're removed from your Rooms and your location is deleted, but most of what you posted stays there, shown as from a former member. You can rejoin with an invite. While you're out of a Room, you can't delete what you posted in it one by one. Deleting your account removes it, or you can email us." },
+            { term: "Expenses", text: "Kept, with their receipts, payments and history, so balances stay right, even after you leave or delete your account. Any member can delete an expense, though its line in the history stays. Everything goes when the Room's last member leaves." },
+            { term: "Location", text: "The latest position only, until you stop sharing in every Room, leave your last sharing Room or delete your account." },
+            { term: "Files you delete", text: "Queued as you delete them and usually removed from storage a little over an hour later." },
+            { term: "Invites", text: "Each one expires at the end of Sunday, Singapore time, or sooner if someone leaves the Room. Expired links are removed every week. An invite to a username lasts 14 days and is deleted 14 days after it ends." },
+            { term: "Sync and purchase event records", text: "Records used to sync deletions across devices and to process subscription events are removed after 30 days. Copies of changes sent as live updates, including message text, are held briefly by Supabase and cleared on its own schedule, even if you delete the original or your account." },
             { term: "Backups", text: "Kept by our providers for up to 30 days, then overwritten. Deleted data can stay in a backup until then." },
             { term: "Server logs", text: "Kept for up to 30 days." },
-            { term: "Support emails and reports", text: "As long as we need them to help you, to keep a record of what happened and to protect people." },
+            { term: "Support emails and reports", text: "As long as we need them to help you, to keep a record of what happened and to protect people. Reports about someone who deletes their account are covered next." },
+            { term: "If a reported person deletes their account", text: "We keep the reports, with their name, username, email address, date of birth, Google or Apple account ID and sign-up and deletion dates, for 30 days, in case legal action is needed." },
+            { term: "Limits after deletion", text: "If invite or usage limits still apply when you delete your account, we keep them under a scrambled ID, without your name or email address, for up to 30 days, so deleting an account doesn't reset them." },
+            { term: "Creator and payment records", text: "Payments that earned a creator a share stay in our records after you delete your account, without a link to you. If a creator deletes their account, we delete their email address and bank details and keep their name, earnings and payouts as financial records." },
           ],
         },
         { text: "If there's a legal claim or a lawful request to preserve data, we keep what's needed until it's resolved. We may keep anonymised data that can't identify you." },
@@ -1016,8 +1059,8 @@ export const privacy: Policy = {
         {
           list: [
             { term: "See it", text: "Ask what personal data we hold about you and how we've used or disclosed it in the past year and get a copy. Where the PDPA allows, we may charge a reasonable fee for this. We'll tell you the amount first." },
-            { term: "Correct it", text: "Change your name and picture in the app, or email us about anything else that's wrong. We don't charge for this." },
-            { term: "Withdraw consent", text: "Turn off location sharing in a Room, change permissions in your device settings, remove a widget, or email us." },
+            { term: "Correct it", text: "Change your name, username, picture and date of birth in the app, or email us about anything else that's wrong. We don't charge for this." },
+            { term: "Withdraw consent", text: "Turn off location sharing in a Room, change notifications or permissions, hide your last seen, limit who can invite you, remove a widget, or email us." },
             { term: "Delete it", text: "Delete your account in the app under Profile, then Delete account, or follow the steps on Delete your account, which also work without the app. We complete requests by email within 30 days." },
           ],
         },
@@ -1045,10 +1088,10 @@ export const privacy: Policy = {
         {
           list: [
             { term: "On the way", text: "Everything between the app and our servers is sent over encrypted connections." },
-            { term: "In storage", text: "Supabase and Cloudflare encrypt stored data. Database rules limit each Room's content to its members. Files are private and the app reaches them through links that expire: one hour to view, five minutes to upload. Anyone holding a view link can open it until then." },
+            { term: "In storage", text: "Supabase and Cloudflare encrypt stored data. Database rules limit each Room's content to its members. Files are private and the app reaches them through links that expire: 15 minutes to view, one minute to upload. Anyone holding a view link can open it until then." },
             { term: "Access", text: "Only those who need access to run the service can reach personal data." },
             { term: "End-to-end encryption", text: "Honaru doesn't have it. We and our providers hold the keys that can unlock your content." },
-            { term: "On your device", text: "Your sign-in session and a copy of your Rooms sit in the app's own storage, without extra encryption from us. Keep your device locked and your sign-in account secure. Tell us at once if you think someone has got in." },
+            { term: "On your device", text: "Your sign-in session, a copy of your Rooms and saved media sit in the app's own storage, without extra encryption from us. Anyone who can use your unlocked phone may be able to read them and reply from a notification. Keep your device locked and your sign-in account secure. Tell us at once if you think someone has got in." },
           ],
         },
         { text: "No system is perfectly secure and we can't promise your data will never be accessed without permission. If a breach is likely to cause you significant harm, we'll tell you and we'll notify the Personal Data Protection Commission where the PDPA requires it." },
@@ -1132,14 +1175,15 @@ export const terms: Policy = {
       id: "your-account",
       title: "Your account",
       blocks: [
-        { text: "Each account is for one person and you can't sell, transfer or share it. You sign in with an account from another provider, such as Google, so keep that account and your device secure. You're responsible for everything done through your Honaru account, unless it's caused by our breach of these terms. If you think someone else has got in, email us straight away." },
+        { text: "Each account is for one person and you can't sell, transfer or share it. You sign in with an account from another provider, either Google or Apple, so keep that account and your device secure. You're responsible for everything done through your Honaru account, unless it's caused by our breach of these terms. If you think someone else has got in, email us straight away." },
+        { text: "You also pick a username. It must not impersonate anyone, mislead people or be offensive. Some names are reserved. We may refuse, change or take back a username that breaks these terms and you don't own it." },
       ],
     },
     {
       id: "what-honaru-is",
       title: "What Honaru is and isn't",
       blocks: [
-        { text: "Honaru is an early-stage app for sharing with the people close to you. Features will change and some may be limited, unfinished or removed." },
+        { text: "Honaru is an early-stage app for sharing with the people close to you. Features will change and some may be limited, unfinished or removed. We set limits on things like storage, uploads, messages and invites to keep the service working and may change them or pause uploads when we need to." },
         { text: "Honaru is not an emergency or safety service, a way to monitor or protect anyone, a payment service or a source of financial, legal, medical or travel advice. It's also not a backup or archive, so keep your own copies of what matters to you. You use the service for personal, non-commercial purposes only." },
       ],
     },
@@ -1150,11 +1194,14 @@ export const terms: Policy = {
         { text: "A Room is only as private as the people you let into it. You decide who to invite and what to share. We don't check who joins a Room or supervise what happens in one. Please read this part." },
         {
           list: [
-            { term: "Invite links", text: "Any member of a Room can share its invite link. Anyone who signs in with that link can see the Room's name and join, until the link expires at the end of Sunday, Singapore time. Links can't be cancelled before then, so share yours only with people you trust." },
+            { term: "Invite links", text: "Any member of a Room can share its invite link. Anyone who signs in with that link can see the Room's name and join, until the link expires at the end of Sunday, Singapore time. It also stops working when anyone leaves or is removed. You can't cancel it yourself, so share yours only with people you trust." },
+            { term: "Invites by username", text: "Members can invite someone by their exact username. You choose who can invite you. Don't use invites to spam or bother people. We limit them and may stop yours if people block or report you." },
             { term: "What new members see", text: "Someone who joins can see what was shared in the Room before they arrived." },
-            { term: "What members can change", text: "Any member can rename the Room, pin messages, change its picture and edit or remove itinerary items." },
-            { term: "The owner", text: "A Room's owner can remove members. If the owner leaves, ownership passes to the member who joined earliest." },
-            { term: "Leaving or being removed", text: "This deletes what that person posted in the Room for everyone, except expenses and any Room picture they uploaded. It can't be undone. A removed person can return if they have a live invite link." },
+            { term: "What members can change", text: "Any member can rename the Room, pin messages, change its picture and edit or remove shared things, including itinerary items, expenses and lists. Members can also edit recipes others added." },
+            { term: "The owner", text: "A Room's owner can remove members. If the owner leaves, ownership passes to the member who joined earliest among those active in the last 45 days, or otherwise to the one seen most recently." },
+            { term: "Leaving or being removed", text: "This deletes most of what that person posted in the Room, for everyone. Expenses, any Room picture they uploaded and things that belong to the whole Room, such as lists, stay. It can't be undone. They can't rejoin that Room for 7 days and need an invite to come back." },
+            { term: "Inactive members", text: "If you don't use Honaru for 45 days, we remove you from your Rooms automatically. We may not warn you first. What you posted mostly stays and you can rejoin with an invite. If nobody is left in a Room, the Room and everything in it is deleted." },
+            { term: "Blocking", text: "Blocking someone hides them from you. It doesn't remove them from a Room or stop them seeing what you share there." },
             { term: "When a Room ends", text: "When the last member leaves, the Room and everything in it is deleted, including expenses." },
             { term: "Between members", text: "Disagreements between members, including over content, money, relationships or who's in a Room, are between them. We have no duty to step in, but we may act under these terms." },
           ],
@@ -1189,9 +1236,9 @@ export const terms: Policy = {
             { term: "Share intimate images without consent", text: "Post or threaten to post sexual or private images of someone who hasn't agreed." },
             { term: "Share objectionable material", text: "Post pornography, graphic violence or other content that's obscene or offensive." },
             { term: "Break the law", text: "Share illegal content, carry out fraud or scams, sell illegal goods, or infringe other people's rights, including copyright and privacy." },
-            { term: "Pretend to be someone else", text: "Impersonate a person or organisation, or use a false date of birth." },
+            { term: "Pretend to be someone else", text: "Impersonate a person or organisation, use a misleading username, or use a false date of birth." },
             { term: "Attack the service", text: "Spread malware, send spam, scrape data, get around limits or security, gain access to accounts or Rooms you're not entitled to, reverse engineer the app except where the law allows, or overload our systems." },
-            { term: "Use it commercially", text: "Sell, rent or resell the service, advertise through it, or use automated tools to access it, without our written permission." },
+            { term: "Use it commercially", text: "Sell, rent or resell the service, advertise through it, or use automated tools to access it, without our written permission. Creators we've approved can share their code as their agreement with us allows." },
           ],
         },
       ],
@@ -1200,8 +1247,8 @@ export const terms: Policy = {
       id: "reporting-and-enforcement",
       title: "Reporting and enforcement",
       blocks: [
-        { text: `To report content or a person, email ${publisher.email}. Tell us the Room, who or what it concerns and what happened, with a screenshot if you can. You can also ask a Room's owner to remove someone, or leave the Room yourself.` },
-        { text: "We review reports and respond in good time. To investigate, we may view the content reported. We may, but aren't obliged to, remove content, remove someone from a Room, suspend or close accounts and report to the authorities or cooperate with them. We decide what to do at our discretion and may act without notice where the law, safety or the service requires it." },
+        { text: `You can report people and what they share in the app: tap the person or message, or hold the photo or comment, then choose Report. Invites have Report too. You can also email ${publisher.email}. Tell us the Room, who or what it concerns and what happened, with a screenshot if you can. You can block someone, ask a Room's owner to remove them, or leave the Room yourself.` },
+        { text: "We review reports and respond in good time. To investigate, we may view the content reported and keep a copy of it. We may, but aren't obliged to, remove content, remove someone from a Room, suspend or close accounts and report to the authorities or cooperate with them. We decide what to do at our discretion and may act without notice where the law, safety or the service requires it." },
         { text: "We don't monitor Rooms and have no duty to. As far as the law allows, we aren't liable for acting or not acting on any report or content." },
       ],
     },
@@ -1236,8 +1283,10 @@ export const terms: Policy = {
         {
           list: [
             { term: "Location", text: "A position on the map can be out of date or wrong and may not appear at all. Don't rely on Honaru for safety, navigation, finding someone or emergencies. If someone's in danger, call your local emergency number." },
-            { term: "Expenses", text: "Expenses and balances are records your Room keeps and may contain mistakes. Honaru doesn't move money, hold funds or give financial or tax advice. Settling up is between you and we're not a party to it." },
-            { term: "Schedules and itineraries", text: "These show what your Room has entered, which members can edit. Check bookings, times and places with the source." },
+            { term: "Expenses", text: "Expenses, balances and payments marked as paid are records your Room keeps and may contain mistakes. Any member can change or delete them. Exchange rates come from a public source or your Room and may differ from what your bank charges. Honaru doesn't move money, hold funds or give financial or tax advice. Settling up is between you and we're not a party to it." },
+            { term: "Itineraries and plans", text: "These show what your Room has entered, which members can edit. Check bookings, times and places with the source." },
+            { term: "Reminders and notifications", text: "They can arrive late or not at all. Don't rely on them for anything important." },
+            { term: "Recipes and games", text: "Recipes come from members, so check ingredients and allergies yourself. Games are for fun. Nobody has to answer or do anything they're not comfortable with, or that's unsafe or illegal." },
           ],
         },
       ],
@@ -1246,14 +1295,18 @@ export const terms: Policy = {
       id: "honaru-purple",
       title: "Honaru Purple",
       blocks: [
-        { text: "Honaru has a free plan, limited to 3 Rooms. Honaru Purple is an optional paid subscription. The screen where you subscribe shows the benefits, price and billing period before you pay." },
+        { text: "Honaru has a free plan, limited to 5 Rooms. There are two optional paid subscriptions: Honaru Purple, for up to 10 Rooms, and Honaru Purple+, for up to 20. In these terms, \"Purple\" means either one. Archived Rooms count towards the limit. The screen where you subscribe shows the benefits, price and billing period before you pay." },
         {
           list: [
             { term: "Payment and renewal", text: "You pay through your store, using your store account and your store's terms also apply. Your subscription renews automatically at the end of each period, at the price shown, until you cancel." },
             { term: "Cancelling", text: "Cancel in your store's subscription settings at least 24 hours before renewal to avoid the next charge. You keep Purple until the period you've paid for ends. We can't cancel it for you." },
+            { term: "Switching plans", text: "Moving up to Purple+ takes effect straight away and your store works out the charge. Moving down to Purple takes effect at your next renewal." },
             { term: "Deleting doesn't cancel", text: "Deleting your account or the app doesn't stop a subscription. Cancel it in your store settings first." },
-            { term: "How Rooms benefit", text: "Each member on Purple lifts a Room's tier and everyone in the Room gets what that tier unlocks. If members leave or their plans end, the Room's tier can drop. We can't guarantee any Room stays at a tier." },
-            { term: "When Purple ends", text: "You go back to the free limit. If you're in more than 3 Rooms, your oldest 3 stay as they are and the rest become read-only until you upgrade or leave some. Nothing is deleted because of this." },
+            { term: "How Rooms benefit", text: "Each member on Purple counts towards a Room's tier and everyone in the Room gets what that tier unlocks, such as more people, storage and tools. If members leave or their plans end, the Room's tier can drop and tools it unlocked can lock. We can't guarantee any Room stays at a tier." },
+            { term: "Free boosts", text: "A Room can sometimes unlock extra tools for a few days without anyone paying, for example when someone new joins. Boosts are temporary, don't add people or storage, have no cash value and can change or end at any time." },
+            { term: "Storage", text: "Each Room has a storage limit set by its tier. A Room over its limit becomes read-only until members delete enough or its tier rises. We don't delete its files because of this." },
+            { term: "When Purple ends", text: "You go back to the free limit. If you're in more Rooms than your plan allows, your oldest Rooms up to that limit stay as they are and the rest become read-only for you until you upgrade or leave some. Extras such as stickers, picture frames and app icons may lock. Nothing is deleted because of this." },
+            { term: "Creator codes", text: "Entering a creator's code supports that creator with a share of what we receive from your subscription. It gives you no discount or extra features and doesn't change your price. The Creators Program has its own agreement." },
             { term: "Changes", text: "We may change what Purple includes and its price. We'll give you the notice your store requires before a price changes and you can cancel before it applies." },
             { term: "Taxes and store fees", text: "Prices may include or exclude taxes depending on where you live, as your store shows. Any charges from your bank or mobile provider are yours." },
           ],
@@ -1305,7 +1358,7 @@ export const terms: Policy = {
       blocks: [
         { text: "This section and the next limit what you can claim from us. They apply as far as the law allows and don't take away rights that the law says can't be excluded." },
         { text: "The service is provided \"as is\" and \"as available\", at your own risk. We exclude all warranties, conditions and promises, whether express, implied or set by statute, including those of satisfactory quality, fitness for a particular purpose, accuracy, reliability, title and non-infringement." },
-        { text: "We don't promise the service will always be available, uninterrupted, timely, secure or free of errors or harmful components, that defects will be fixed, that content will be kept or never lost, or that location, expense, schedule or other information will be accurate." },
+        { text: "We don't promise the service will always be available, uninterrupted, timely, secure or free of errors or harmful components, that defects will be fixed, that content will be kept or never lost, or that notifications will arrive, or that location, expense, itinerary or other information will be accurate." },
       ],
     },
     {
@@ -1322,7 +1375,7 @@ export const terms: Policy = {
             { term: "Lost value", text: "Loss of profit, revenue, savings, business, goodwill, opportunity or reputation." },
             { term: "Lost content", text: "Loss, corruption or disclosure of data or content, including memories, messages and photos." },
             { term: "Other people", text: "What other members or third parties do or share, including harassment, disputes and what happens through invite links or between people in a relationship, family, friendship or trip." },
-            { term: "Reliance on information", text: "Relying on location, expenses, balances, schedules, itineraries or anything else in the service, including missed travel, unpaid debts, or being unable to find or reach someone." },
+            { term: "Reliance on information", text: "Relying on location, expenses, balances, exchange rates, itineraries, reminders or anything else in the service, including missed travel, unpaid debts, or being unable to find or reach someone." },
             { term: "Security incidents", text: "Unauthorised access to your account, device or data that's outside our reasonable control." },
             { term: "Interruptions", text: "Service interruptions, delays, changes or closure and failures of third-party services, devices or networks." },
           ],
@@ -1441,7 +1494,7 @@ export const deleteAccount: Policy = {
       blocks: [
         {
           list: [
-            { term: "Cancel Honaru Purple first", text: "Deleting your account doesn't stop a subscription. Cancel it in your subscription settings: on iPhone, Settings, your name, then Subscriptions; on Android, Google Play, your profile picture, then Payments and subscriptions." },
+            { term: "Cancel Honaru Purple first", text: "Deleting your account doesn't stop a subscription to Purple or Purple+. Cancel it in your subscription settings: on iPhone, Settings, your name, then Subscriptions; on Android, Google Play, your profile picture, then Payments and subscriptions." },
             { term: "Save what you want to keep", text: "There's no grace period and we can't restore your account or anything deleted with it." },
           ],
         },
@@ -1468,10 +1521,10 @@ export const deleteAccount: Policy = {
         { text: "You leave every Room and we delete:" },
         {
           list: [
-            { term: "Your account", text: "Your name, email address, date of birth, profile picture and plan status." },
-            { term: "What you posted", text: "Your messages, reactions, photos, videos, voice notes, Vault photos and notes, Schedule entries and what you added to other tools, for everyone in each Room. Files leave storage through a job that runs every hour." },
-            { term: "Your location and widgets", text: "Your saved position and any widget device tokens." },
-            { term: "Rooms you're the last member of", text: "The Room and everything in it. In other Rooms you own, ownership passes to the member who joined earliest." },
+            { term: "Your account", text: "Your name, username, email address, date of birth, profile picture, plan status, settings, block list and any creator code you entered. If you signed in with Apple, we also ask Apple to end that link." },
+            { term: "What you posted", text: "Your messages, reactions, photos, videos, voice notes, Vault photos, captions and comments and most of what you added to other tools, for everyone in each Room. Files usually leave storage a little over an hour later." },
+            { term: "Your location and devices", text: "Your saved position and your notification and widget device tokens." },
+            { term: "Rooms you're the last member of", text: "The Room and everything in it. In other Rooms you own, ownership passes to another member." },
             { term: "This device", text: "Deleting in the app also clears the copy of your data on the device you're using." },
           ],
         },
@@ -1483,11 +1536,15 @@ export const deleteAccount: Policy = {
       blocks: [
         {
           list: [
-            { term: "Expenses", text: "Expenses you added or shared stay, with their title and amount, so your Room's balances don't change. They stay until that Room's last member leaves. You appear as a former member." },
+            { term: "Expenses", text: "Expenses you added or shared stay, with their details, receipts, payments and history, so your Room's balances don't change. They stay until a member deletes them or the Room's last member leaves. You appear as a former member." },
             { term: "A Room picture you uploaded", text: "It stays as the Room's picture until someone changes it or the Room ends, with no link to you." },
-            { term: "Trip summary cards", text: "A card another member posted may keep your internal account ID, which doesn't show your name, for as long as that message exists." },
+            { term: "Things that belong to the Room", text: "A list or wheel you started stays without your name. A trip's name and dates, revealed game results and similar shared entries can stay too, without your name." },
+            { term: "Cards other members posted", text: "A card another member posted, such as an expenses summary, may keep your internal account ID, which doesn't show your name, for as long as that message exists." },
+            { term: "Reports about you", text: "If someone reported you, we keep the reports with your name, username, email address, date of birth, Google or Apple account ID and sign-up and deletion dates for 30 days, in case legal action is needed. Reports you made stay without a link to you." },
+            { term: "Limits that still apply", text: "Invite or usage limits still running are kept under a scrambled ID, without your name or email address, for up to 30 days. Your username is held for 30 days before anyone else can take it." },
+            { term: "Creator records", text: "Payments that earned a creator a share stay without a link to you. If you're a creator, your bank details and email address are deleted and your name, earnings and payouts stay as financial records." },
             { term: "Copies other people made", text: "A message someone forwarded becomes theirs. Screenshots and saved files are out of our reach. Other people's devices clear deleted content when they next sync." },
-            { term: "Short-lived records", text: "Sync records and subscription event records, which can contain your internal ID, are removed after 30 days. Backups are overwritten within 30 days and server logs are removed within 30 days." },
+            { term: "Short-lived records", text: "Sync records and subscription event records, which can contain your internal ID, are removed after 30 days. Copies of live updates, including message text, are held briefly by Supabase and cleared on its own schedule. Backups are overwritten within 30 days and server logs are removed within 30 days." },
             { term: "Subscription and store records", text: "RevenueCat, Apple and Google keep purchase records under their own policies. Email us and we'll ask RevenueCat to delete yours. Your Google or Apple account itself isn't affected." },
             { term: "What the law requires", text: "Anything we must keep for a legal claim or a lawful request, until it's resolved." },
           ],
@@ -1508,7 +1565,7 @@ export const deleteAccount: Policy = {
 
 /**
  * /child-safety: the published standards Google Play's Child Safety Standards policy
- * requires. Describes email reporting only until the app has in-app reporting.
+ * requires. Describes the app's own Report and the email route.
  */
 export const childSafety: Policy = {
   title: "Child Safety Standards",
@@ -1540,14 +1597,14 @@ export const childSafety: Policy = {
       id: "age",
       title: "Age limit",
       blocks: [
-        { text: "You must be at least 13 to use Honaru. Under-18s need a parent or guardian's consent where local law requires it. We delete the accounts of people we learn are under 13." },
+        { text: "You must be at least 13 to use Honaru. Under-18s need a parent or guardian's consent where local law requires it. By default, only people they already share a Room with can invite an under-18 by username. We delete the accounts of people we learn are under 13." },
       ],
     },
     {
       id: "how-to-report",
       title: "How to report",
       blocks: [
-        { text: `If a child is in immediate danger, call your local emergency number first. To report a concern about Honaru, email ${publisher.email} with the subject "Child safety". Tell us the Room name, the people involved and what you saw. Please don't send or forward the images themselves. Leave them where they are and tell us where to find them.` },
+        { text: `If a child is in immediate danger, call your local emergency number first. To report a concern in the app, tap the person or message, or hold the photo or comment, then choose Report. Invites have Report too. You can also email ${publisher.email} with the subject "Child safety". Tell us the Room name, the people involved and what you saw. Please don't send or forward the images themselves. Leave them where they are and tell us where to find them.` },
       ],
     },
     {
@@ -1559,7 +1616,7 @@ export const childSafety: Policy = {
           list: [
             { term: "Review", text: "Look at what was reported, as far as we need to confirm it." },
             { term: "Remove", text: "Take the content down and close the accounts involved." },
-            { term: "Preserve", text: "Keep what the law requires us to keep for investigators and nothing more." },
+            { term: "Preserve", text: "Keep reports and what the law requires us to keep for investigators and nothing more." },
             { term: "Report", text: "Report to the police and other relevant authorities as the law requires and cooperate with lawful requests." },
           ],
         },

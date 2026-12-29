@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2S4H6BLZ77.com.honaru.app"],
+        "components": [{ "/": "/join/*" }, { "/": "/c/*" }]
+      }
+    ]
+  }
+}
